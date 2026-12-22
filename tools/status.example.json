@@ -1,0 +1,12 @@
+{
+ "latest": "1.0",
+ "notes": {"he": "מה השתנה בגרסה הזו.", "en": "What changed in this version."},
+ "zip": "https://github.com/vestacorelabs/kohai/releases/latest/download/kohai-server.zip",
+ "sha256": "",
+ "mode": "open",
+ "grace_days": 14,
+ "licenses": [],
+ "revoked": [],
+ "lock_all": false,
+ "message": {"he": "המערכת הושבתה. לפרטים פונים ל-Vesta Core Labs.", "en": "This system was turned off. Contact Vesta Core Labs for details."}
+}

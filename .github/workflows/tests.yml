@@ -1,0 +1,21 @@
+# Runs the server's tests on every push and pull request. Read-only: it builds nothing and publishes nothing.
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Packages
+        run: |
+          pip install --require-hashes -r requirements.txt
+          pip install pytest httpx pyyaml numpy
+      - name: Tests
+        run: python -m pytest -q tests --ignore=tests/e2e --ignore=tests/sim --ignore=tests/load --ignore=tests/attack

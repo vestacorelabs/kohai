@@ -1,0 +1,1000 @@
+{
+ "id": "linux-admin",
+ "v": 1,
+ "title": {
+  "he": "מנהל מערכות Linux: עבודה יומיומית",
+  "en": "Linux system administration: daily work"
+ },
+ "desc": {
+  "he": "שירותים, דיסק, הרשאות, משתמשים, SSH, יומנים, ביצועים, רשת, תזמון ועדכונים. כללי לכל הפצה, לפי דפי התיעוד הרשמיים של הפקודות.",
+  "en": "Services, disk, permissions, users, SSH, logs, performance, network, scheduling and updates. For any distribution, from the official command manuals. The guides are in Hebrew."
+ },
+ "job": {
+  "he": "מנהל מערכות Linux",
+  "en": "Linux system administrator"
+ },
+ "cats": [
+  {
+   "key": "lx",
+   "icon": "terminal",
+   "name": {
+    "he": "Linux",
+    "en": "Linux"
+   }
+  }
+ ],
+ "posts": [
+  {
+   "key": "svc",
+   "cat": "lx",
+   "icon": "settings_suggest",
+   "title": "שירות שלא עולה: בדיקה עם systemctl",
+   "when": "כששירות על שרת Linux נפל, לא עלה אחרי הפעלה מחדש, או שמשתמשים מדווחים שמשהו לא עונה.",
+   "tags": [
+    "Linux",
+    "שירותים"
+   ],
+   "need": [
+    "גישת SSH לשרת",
+    "הרשאת sudo"
+   ],
+   "steps": [
+    [
+     "list",
+     "רואים אילו שירותים נכשלו",
+     "הפקודה systemctl --failed מציגה את כל היחידות שנמצאות במצב נכשל. מתחילים מכאן ולא מניחש.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "info",
+     "קוראים את המצב של השירות",
+     "הפקודה systemctl status [שם השירות] מראה אם הוא רץ, מתי עלה, את קוד היציאה ואת השורות האחרונות מהיומן שלו.",
+     "",
+     "השורות האחרונות בפלט של status הן בדרך כלל השגיאה עצמה.",
+     "",
+     ""
+    ],
+    [
+     "article",
+     "קוראים את כל היומן של השירות מההפעלה הנוכחית",
+     "הפקודה journalctl -u [שם השירות] -b מציגה רק את ההודעות של השירות הזה מאז האתחול האחרון.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "edit_note",
+     "מתקנים את הסיבה, לא רק מפעילים מחדש",
+     "קובץ הגדרות עם שגיאה, פורט תפוס או דיסק מלא יפילו את השירות שוב.",
+     "הפעלה מחדש בלולאה בלי לקרוא את השגיאה מסתירה את התקלה.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "restart_alt",
+     "מפעילים מחדש ובודקים",
+     "מריצים systemctl restart [שם השירות], ואחר כך שוב status.",
+     "",
+     "",
+     "",
+     "השירות במצב active (running) והשורות החדשות ביומן בלי שגיאות."
+    ],
+    [
+     "power_settings_new",
+     "מוודאים שהשירות יעלה גם אחרי אתחול",
+     "בודקים עם systemctl is-enabled [שם השירות]. אם הוא לא enabled: systemctl enable --now [שם השירות] מגדיר אותו לעלות באתחול ומפעיל אותו עכשיו.",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · systemctl.1",
+     "u": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+    },
+    {
+     "t": "man7.org · journalctl.1",
+     "u": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "disk",
+   "cat": "lx",
+   "icon": "storage",
+   "title": "דיסק מלא בשרת Linux: איפה המקום הלך",
+   "when": "כשמתקבלת שגיאה No space left on device, כשהתראת דיסק עולה, או כששירות נופל בלי סיבה ברורה.",
+   "tags": [
+    "Linux",
+    "דיסק"
+   ],
+   "need": [
+    "גישת SSH",
+    "הרשאת sudo"
+   ],
+   "steps": [
+    [
+     "pie_chart",
+     "בודקים איזו מחיצה מלאה",
+     "הפקודה df -h מציגה כל מערכת קבצים, כמה תפוס וכמה פנוי, בגדלים קריאים.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "tag",
+     "בודקים גם את ה-inodes",
+     "בודקים עם df -i. דיסק יכול להיות מלא גם כשיש מקום, אם נגמרו ה-inodes, למשל מאוד הרבה קבצים קטנים.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "folder_open",
+     "מוצאים את התיקיות הגדולות",
+     "הפקודה du -h --max-depth=1 [נתיב] | sort -h מציגה את הגודל של כל תיקייה ברמה אחת, מהקטנה לגדולה. יורדים רמה אחר רמה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "article",
+     "בודקים את יומני המערכת",
+     "הפקודה journalctl --disk-usage מראה כמה מקום היומן תופס. journalctl --vacuum-size=500M מקטין אותו לגודל הזה.",
+     "",
+     "",
+     "הגודל 500M הוא דוגמה. מתאימים למה שנקבע בארגון.",
+     ""
+    ],
+    [
+     "delete_forever",
+     "מקום שלא חוזר אחרי מחיקה",
+     "קובץ שנמחק אבל תהליך עדיין מחזיק אותו פתוח ממשיך לתפוס מקום. lsof +L1 מציג קבצים כאלה ואת התהליך שמחזיק אותם.",
+     "לא מוחקים קבצים בתיקיות של מסד נתונים או של שירות שרץ בלי לדעת מה הם.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "check",
+     "מוודאים ומתעדים",
+     "מריצים שוב df -h ורושמים בקריאה מה תפס את המקום, כדי שאפשר יהיה למנוע את זה בפעם הבאה.",
+     "",
+     "",
+     "",
+     "יש שוב מקום פנוי, והשירותים שנפלו עולים."
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · df.1",
+     "u": "https://man7.org/linux/man-pages/man1/df.1.html"
+    },
+    {
+     "t": "man7.org · du.1",
+     "u": "https://man7.org/linux/man-pages/man1/du.1.html"
+    },
+    {
+     "t": "man7.org · journalctl.1",
+     "u": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+    },
+    {
+     "t": "man7.org · lsof.8",
+     "u": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "perms",
+   "cat": "lx",
+   "icon": "lock",
+   "title": "הרשאות קבצים: chmod ו-chown בלי לשבור",
+   "when": "כשמשתמש או שירות מקבלים Permission denied על קובץ או תיקייה.",
+   "tags": [
+    "Linux",
+    "הרשאות"
+   ],
+   "need": [
+    "הרשאת sudo"
+   ],
+   "steps": [
+    [
+     "visibility",
+     "קוראים את ההרשאות הקיימות",
+     "הפקודה ls -l מציגה את הבעלים, את הקבוצה ואת ההרשאות של קורא, כותב ומריץ (r, w, x) לבעלים, לקבוצה ולשאר.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "folder",
+     "בודקים את כל הדרך",
+     "כדי להגיע לקובץ צריך הרשאת x על כל תיקייה בדרך אליו. namei -l [נתיב] מציג את ההרשאות של כל רמה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "person",
+     "מתקנים בעלות אם היא לא נכונה",
+     "משנים עם chown [משתמש]:[קבוצה] [קובץ]. לתיקייה עם כל מה שבתוכה מוסיפים -R.",
+     "הרצה של chown -R על תיקיית מערכת (כמו / או /etc) יכול להשבית את השרת.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "tune",
+     "מתקנים הרשאות במינימום שצריך",
+     "הפקודה chmod u+w [קובץ] מוסיפה כתיבה לבעלים. ההרשאות במספרים: 644 לקובץ רגיל, 755 לתיקייה או סקריפט.",
+     "לא נותנים 777. זה פותח את הקובץ לכתיבה לכל משתמש במערכת.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "check",
+     "בודקים כמשתמש שנכשל",
+     "הפקודה sudo -u [משתמש] cat [קובץ] בודקת את הגישה בדיוק כמו המשתמש שדיווח.",
+     "",
+     "",
+     "",
+     "הפעולה עוברת בלי Permission denied."
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · chmod.1",
+     "u": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+    },
+    {
+     "t": "man7.org · chown.1",
+     "u": "https://man7.org/linux/man-pages/man1/chown.1.html"
+    },
+    {
+     "t": "man7.org · namei.1",
+     "u": "https://man7.org/linux/man-pages/man1/namei.1.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "users",
+   "cat": "lx",
+   "icon": "manage_accounts",
+   "title": "משתמש חדש עם sudo, והוצאה של משתמש שעזב",
+   "when": "כשעובד חדש צריך גישה לשרת, או כשמישהו עוזב ויש לסגור לו את הגישה.",
+   "tags": [
+    "Linux",
+    "משתמשים"
+   ],
+   "need": [
+    "הרשאת sudo",
+    "אישור לפי נוהל הארגון"
+   ],
+   "steps": [
+    [
+     "person_add",
+     "יוצרים משתמש",
+     "הפקודה sudo useradd -m -s /bin/bash [שם] יוצרת משתמש עם תיקיית בית ומעטפת, ו-sudo passwd [שם] קובע סיסמה ראשונה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "group_add",
+     "מוסיפים לקבוצה",
+     "מוסיפים עם sudo usermod --append --groups [קבוצה] [שם]. בלי --append הקבוצות הקודמות של המשתמש נמחקות.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "admin_panel_settings",
+     "נותנים sudo רק דרך visudo",
+     "קבצים בתיקייה /etc/sudoers.d עורכים עם visudo, שבודק תחביר לפני השמירה. שגיאה ב-sudoers יכולה לנעול את כולם מחוץ ל-sudo.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "block",
+     "משתמש שעזב: נועלים קודם",
+     "הפקודה sudo usermod --lock [שם] נועלת את הסיסמה, ו-sudo usermod --expiredate 1 [שם] נועל את החשבון כולו. מסירים גם מפתחות SSH מהקובץ authorized_keys שלו.",
+     "נעילה של סיסמה לא עוצרת כניסה עם מפתח SSH.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "inventory",
+     "מחליטים מה לעשות בקבצים שלו",
+     "מוחקים משתמש רק אחרי שהוחלט מה עושים בתיקיית הבית ובקבצים שלו.",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · useradd.8",
+     "u": "https://man7.org/linux/man-pages/man8/useradd.8.html"
+    },
+    {
+     "t": "man7.org · usermod.8",
+     "u": "https://man7.org/linux/man-pages/man8/usermod.8.html"
+    },
+    {
+     "t": "man7.org · visudo.8",
+     "u": "https://man7.org/linux/man-pages/man8/visudo.8.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "ssh",
+   "cat": "lx",
+   "icon": "key",
+   "title": "כניסה בטוחה עם SSH: מפתחות והגדרות בסיס",
+   "when": "בהקמת שרת חדש, או כשבודקים שרת קיים לפני חשיפה לרשת.",
+   "tags": [
+    "Linux",
+    "SSH",
+    "אבטחה"
+   ],
+   "need": [
+    "גישה לשרת",
+    "מסוף שנשאר מחובר בזמן השינוי"
+   ],
+   "steps": [
+    [
+     "vpn_key",
+     "יוצרים מפתח במחשב שלכם",
+     "הפקודה ssh-keygen -t ed25519 יוצרת זוג מפתחות. המפתח הפרטי נשאר אצלכם, ומגינים עליו בסיסמה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "upload",
+     "מעתיקים את המפתח הציבורי לשרת",
+     "הפקודה ssh-copy-id [משתמש]@[שרת] מוסיפה אותו לקובץ ~/.ssh/authorized_keys בשרת.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "login",
+     "בודקים כניסה עם המפתח",
+     "פותחים חיבור חדש ובודקים שהכניסה עוברת בלי סיסמה של המשתמש.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "settings",
+     "מקשיחים את sshd_config",
+     "מגדירים PermitRootLogin no או prohibit-password, ו-PasswordAuthentication no אחרי שכל מי שצריך נכנס עם מפתח.",
+     "",
+     "",
+     "זה לפי מדיניות הארגון. יש ארגונים שנשארים עם סיסמה ומוסיפים אימות נוסף.",
+     ""
+    ],
+    [
+     "fact_check",
+     "בודקים את הקובץ לפני טעינה",
+     "הפקודה sudo sshd -t בודקת את קובץ ההגדרות. רק אם אין שגיאות טוענים מחדש את השירות.",
+     "לא סוגרים את החיבור הפתוח עד שבדקתם חיבור חדש. כך לא ננעלים בחוץ.",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · ssh-keygen.1",
+     "u": "https://man7.org/linux/man-pages/man1/ssh-keygen.1.html"
+    },
+    {
+     "t": "man7.org · ssh-copy-id.1",
+     "u": "https://man7.org/linux/man-pages/man1/ssh-copy-id.1.html"
+    },
+    {
+     "t": "man7.org · sshd_config.5",
+     "u": "https://man7.org/linux/man-pages/man5/sshd_config.5.html"
+    },
+    {
+     "t": "man7.org · sshd.8",
+     "u": "https://man7.org/linux/man-pages/man8/sshd.8.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "logs",
+   "cat": "lx",
+   "icon": "receipt_long",
+   "title": "קריאת יומנים: למצוא מה קרה ומתי",
+   "when": "כשצריך לדעת מה קרה בשרת בזמן מסוים: נפילה, אתחול לא צפוי, או פעולה של משתמש.",
+   "tags": [
+    "Linux",
+    "יומנים"
+   ],
+   "need": [
+    "הרשאת sudo או חברות בקבוצה שקוראת יומנים"
+   ],
+   "steps": [
+    [
+     "schedule",
+     "מצמצמים לזמן",
+     "הפקודה journalctl --since \"2026-12-07 08:00\" --until \"2026-12-07 09:00\" מציגה רק את הטווח הזה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "priority_high",
+     "מסננים לפי חומרה",
+     "הפקודה journalctl -p err מציגה שגיאות ומה שחמור מהן.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "history",
+     "בודקים אתחולים קודמים",
+     "הפקודה journalctl --list-boots מציגה את כל האתחולים, ו-journalctl -b -1 את ההודעות של האתחול הקודם. כך רואים מה קרה רגע לפני נפילה.",
+     "",
+     "",
+     "יומן של אתחולים קודמים נשמר רק אם היומן שמור לדיסק.",
+     ""
+    ],
+    [
+     "visibility",
+     "עוקבים בזמן אמת",
+     "הפקודה journalctl -f מציגה הודעות חדשות כשהן נכתבות, נוח בזמן שמשחזרים תקלה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "folder",
+     "קבצים ב-/var/log",
+     "חלק מהשירותים כותבים לקבצים משלהם בתיקייה /var/log. tail -n 100 [קובץ] מציג את סופו.",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · journalctl.1",
+     "u": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+    },
+    {
+     "t": "man7.org · tail.1",
+     "u": "https://man7.org/linux/man-pages/man1/tail.1.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "proc",
+   "cat": "lx",
+   "icon": "memory",
+   "title": "שרת איטי: תהליכים, זיכרון ועומס",
+   "when": "כשהשרת איטי, כשהעומס גבוה או כשתהליך תוקע את המערכת.",
+   "tags": [
+    "Linux",
+    "ביצועים"
+   ],
+   "need": [
+    "גישת SSH"
+   ],
+   "steps": [
+    [
+     "speed",
+     "מסתכלים על התמונה הכללית",
+     "הפקודה uptime מציגה את העומס הממוצע (load average) של הדקה, 5 הדקות ו-15 הדקות. משווים אותו למספר המעבדים, nproc.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "list",
+     "מוצאים את התהליך שצורך",
+     "הפקודה top מציגה תהליכים לפי שימוש במעבד. לחיצה על M ממיינת לפי זיכרון.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "memory",
+     "בודקים זיכרון",
+     "הפקודה free -h מציגה זיכרון ו-swap. שימוש כבד ב-swap מסביר איטיות גם כשהמעבד פנוי.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "stop_circle",
+     "עוצרים תהליך בעדינות קודם",
+     "הפקודה kill [PID] שולחת SIGTERM, שנותן לתהליך לסגור את עצמו. רק אם הוא לא נסגר: kill -9 [PID] (SIGKILL).",
+     "האות SIGKILL לא נותן לתהליך לשמור נתונים. במסד נתונים זה יכול להשאיר קבצים פגומים.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "edit_note",
+     "מתעדים",
+     "רושמים איזה תהליך, כמה צרך ומה נעשה. תהליך שחוזר לצרוך הרבה צריך טיפול בדרג הבא.",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · uptime.1",
+     "u": "https://man7.org/linux/man-pages/man1/uptime.1.html"
+    },
+    {
+     "t": "man7.org · top.1",
+     "u": "https://man7.org/linux/man-pages/man1/top.1.html"
+    },
+    {
+     "t": "man7.org · free.1",
+     "u": "https://man7.org/linux/man-pages/man1/free.1.html"
+    },
+    {
+     "t": "man7.org · signal.7",
+     "u": "https://man7.org/linux/man-pages/man7/signal.7.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "net",
+   "cat": "lx",
+   "icon": "lan",
+   "title": "רשת בשרת Linux: כתובת, ניתוב ופורטים",
+   "when": "כשהשרת לא מגיע לרשת, או כששירות רץ ולקוחות לא מצליחים להתחבר אליו.",
+   "tags": [
+    "Linux",
+    "רשת"
+   ],
+   "need": [
+    "גישה לשרת (גם דרך מסוף אם הרשת לא עובדת)"
+   ],
+   "steps": [
+    [
+     "settings_ethernet",
+     "בודקים כתובת וממשק",
+     "הפקודה ip addr מציגה את הממשקים, אם הם UP ואת הכתובות שלהם.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "alt_route",
+     "בודקים ניתוב",
+     "הפקודה ip route מציגה את השער (default via). בלי שורת default השרת לא יגיע לרשתות אחרות.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "dns",
+     "בודקים תרגום שמות",
+     "הפקודה getent hosts [שם] בודקת תרגום שם כמו שהמערכת עצמה עושה.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "hearing",
+     "בודקים שהשירות מאזין",
+     "הפקודה ss -tulpn מציגה פורטים פתוחים, את הכתובת שעליה כל שירות מאזין ואת התהליך.",
+     "שירות שמאזין רק על 127.0.0.1 לא יענה ללקוחות מבחוץ.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "shield",
+     "בודקים חומת אש",
+     "אם השירות מאזין ולקוחות עדיין לא מגיעים, בודקים את חומת האש של השרת ושל הרשת לפי מה שמותקן בארגון.",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · ip-address.8",
+     "u": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+    },
+    {
+     "t": "man7.org · ip-route.8",
+     "u": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+    },
+    {
+     "t": "man7.org · ss.8",
+     "u": "https://man7.org/linux/man-pages/man8/ss.8.html"
+    },
+    {
+     "t": "man7.org · getent.1",
+     "u": "https://man7.org/linux/man-pages/man1/getent.1.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "sched",
+   "cat": "lx",
+   "icon": "event_repeat",
+   "title": "משימות מתוזמנות: cron ו-systemd timers",
+   "when": "כשגיבוי או סקריפט לילי לא רץ, או כשצריך לתזמן משימה חדשה.",
+   "tags": [
+    "Linux",
+    "תזמון"
+   ],
+   "need": [
+    "גישת SSH"
+   ],
+   "steps": [
+    [
+     "list",
+     "רואים מה מתוזמן",
+     "הפקודה crontab -l מציגה את המשימות של המשתמש. systemctl list-timers מציג טיימרים של systemd ומתי ירוצו.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "schedule",
+     "קוראים שורת cron",
+     "חמישה שדות: דקה, שעה, יום בחודש, חודש, יום בשבוע. 30 2 * * * פירושו כל יום ב-02:30.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "terminal",
+     "מריצים את הפקודה ידנית",
+     "מריצים בדיוק את מה שכתוב בשורה, כמשתמש שמריץ אותה. ל-cron יש סביבה מצומצמת: נתיבים מלאים לפקודות ולקבצים.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "article",
+     "בודקים אם רץ ומה יצא",
+     "הפקודה journalctl -u cron (או crond, לפי ההפצה) מציגה הרצות. לטיימר: journalctl -u [שם השירות שהטיימר מפעיל].",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "edit_note",
+     "מוסיפים משימה",
+     "הפקודה crontab -e עורכת את הקובץ של המשתמש. כותבים פלט ליומן או לקובץ, כדי שאפשר יהיה לבדוק אחר כך.",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "links": [
+    {
+     "t": "man7.org · crontab.5",
+     "u": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+    },
+    {
+     "t": "man7.org · crontab.1",
+     "u": "https://man7.org/linux/man-pages/man1/crontab.1.html"
+    },
+    {
+     "t": "man7.org · systemctl.1",
+     "u": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+    }
+   ],
+   "type": "guide"
+  },
+  {
+   "key": "update",
+   "cat": "lx",
+   "icon": "system_update",
+   "title": "עדכון שרת בלי הפתעות",
+   "when": "בחלון עדכונים מתוכנן, או כשיוצא עדכון אבטחה חשוב.",
+   "tags": [
+    "Linux",
+    "עדכונים"
+   ],
+   "need": [
+    "חלון תחזוקה מאושר",
+    "גיבוי או תמונת מצב (snapshot) עדכנית"
+   ],
+   "steps": [
+    [
+     "backup",
+     "מוודאים שאפשר לחזור",
+     "גיבוי או snapshot של המכונה מלפני העדכון.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "list",
+     "רואים מה יתעדכן",
+     "ב-Debian וב-Ubuntu: apt update ואז apt list --upgradeable. ב-RHEL ודומות: dnf check-update.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "download",
+     "מעדכנים",
+     "מריצים apt upgrade או dnf upgrade. קוראים את הפלט, במיוחד שאלות על קבצי הגדרות.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "restart_alt",
+     "בודקים אם צריך אתחול",
+     "ליבה חדשה נטענת רק אחרי אתחול. מתאמים אתחול בחלון התחזוקה, ולא משאירים שרת על ליבה ישנה בלי לדעת.",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "check",
+     "בודקים אחרי",
+     "הפלט של systemctl --failed ריק, והשירותים העיקריים עונים.",
+     "",
+     "",
+     "",
+     "השרת עלה, אין יחידות שנכשלו והשירותים עובדים."
+    ]
+   ],
+   "links": [
+    {
+     "t": "manpages.debian.org · apt(8)",
+     "u": "https://manpages.debian.org/bookworm/apt/apt.8.en.html"
+    },
+    {
+     "t": "dnf (man7.org)",
+     "u": "https://man7.org/linux/man-pages/man8/dnf.8.html"
+    },
+    {
+     "t": "man7.org · systemctl.1",
+     "u": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+    }
+   ],
+   "type": "guide"
+  }
+ ],
+ "drills": [
+  {
+   "key": "lxbasics",
+   "cat": "lx",
+   "kind": "quiz",
+   "title": "Linux: אבחון ראשון",
+   "desc": "שירותים, דיסק, יומנים ותהליכים.",
+   "items": [
+    {
+     "t": "one",
+     "q": "איזו פקודה מציגה את כל השירותים שנכשלו?",
+     "opts": [
+      "systemctl --failed",
+      "journalctl -f",
+      "ss -tulpn",
+      "df -h"
+     ],
+     "key": 0
+    },
+    {
+     "t": "one",
+     "q": "df -h מראה שיש מקום, אבל עדיין אי אפשר ליצור קבצים. מה בודקים?",
+     "opts": [
+      "df -i, אולי נגמרו ה-inodes",
+      "free -h",
+      "ip route",
+      "crontab -l"
+     ],
+     "key": 0
+    },
+    {
+     "t": "one",
+     "q": "מה ההבדל בין kill [PID] לבין kill -9 [PID]?",
+     "opts": [
+      "הראשון מבקש מהתהליך להיסגר, השני עוצר אותו מיד",
+      "אין הבדל",
+      "השני רק משהה את התהליך",
+      "הראשון מוחק את קובץ התוכנה"
+     ],
+     "key": 0
+    },
+    {
+     "t": "tf",
+     "q": "usermod --groups בלי --append מוחק את הקבוצות הקודמות של המשתמש.",
+     "key": true
+    },
+    {
+     "t": "one",
+     "q": "איך רואים את ההודעות מהאתחול הקודם?",
+     "opts": [
+      "journalctl -b -1",
+      "journalctl -f",
+      "systemctl status",
+      "tail /etc/passwd"
+     ],
+     "key": 0
+    }
+   ]
+  },
+  {
+   "key": "lxsafe",
+   "cat": "lx",
+   "kind": "quiz",
+   "title": "Linux: שינויים בלי לנעול את עצמך",
+   "desc": "הרשאות, sudo ו-SSH.",
+   "items": [
+    {
+     "t": "one",
+     "q": "מה עושים לפני ששומרים שינוי ב-sshd_config?",
+     "opts": [
+      "sshd -t ומשאירים חיבור פתוח",
+      "מאתחלים את השרת",
+      "מוחקים את authorized_keys",
+      "סוגרים את כל החיבורים"
+     ],
+     "key": 0
+    },
+    {
+     "t": "one",
+     "q": "באיזה כלי עורכים הרשאות sudo?",
+     "opts": [
+      "visudo",
+      "nano ישירות על /etc/sudoers",
+      "chmod",
+      "crontab -e"
+     ],
+     "key": 0
+    },
+    {
+     "t": "tf",
+     "q": "chmod 777 הוא פתרון מקובל ל-Permission denied.",
+     "key": false
+    },
+    {
+     "t": "many",
+     "q": "מה סוגרים למשתמש שעזב? (כל הנכונות)",
+     "opts": [
+      "נעילת סיסמה",
+      "מפתחות SSH ב-authorized_keys",
+      "החשבון כולו (expiredate)",
+      "מוחקים מיד את כל הקבצים שלו"
+     ],
+     "key": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "path": [
+  {
+   "stage": "day",
+   "kind": "note",
+   "he": "מקבלים גישה לשרת בדיקה ומכירים את נוהל השינויים של הארגון",
+   "en": "Get access to a test server and learn the change procedure"
+  },
+  {
+   "stage": "day",
+   "post": "svc"
+  },
+  {
+   "stage": "day",
+   "post": "logs"
+  },
+  {
+   "stage": "day",
+   "post": "disk"
+  },
+  {
+   "stage": "week",
+   "post": "perms"
+  },
+  {
+   "stage": "week",
+   "post": "proc"
+  },
+  {
+   "stage": "week",
+   "post": "net"
+  },
+  {
+   "stage": "week",
+   "drill": "lxbasics"
+  },
+  {
+   "stage": "week",
+   "kind": "task",
+   "he": "בשרת בדיקה: למצוא את התיקייה שתופסת הכי הרבה מקום ולצלם את הפלט",
+   "en": "On a test server: find the largest folder and take a photo of the output",
+   "photo": 1
+  },
+  {
+   "stage": "month",
+   "post": "users"
+  },
+  {
+   "stage": "month",
+   "post": "ssh"
+  },
+  {
+   "stage": "month",
+   "post": "sched"
+  },
+  {
+   "stage": "month",
+   "post": "update"
+  },
+  {
+   "stage": "month",
+   "kind": "task",
+   "he": "בשרת בדיקה: להגדיר כניסה עם מפתח SSH ולבדוק sshd -t, עם החונך",
+   "en": "On a test server: set up SSH key sign-in and run sshd -t, with the mentor"
+  },
+  {
+   "stage": "month",
+   "drill": "lxsafe"
+  }
+ ]
+}

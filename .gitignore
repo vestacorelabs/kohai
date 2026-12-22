@@ -1,0 +1,17 @@
+*.old
+*.pyc
+.env
+.pytest_cache/
+/backups/
+/data/
+__pycache__/
+dist/
+release/
+# the app that install.sh downloads (get-app.sh)
+web/app/kohai-*.apk
+
+host-ca.crt
+offline/
+# signing keys never go into the repository
+*.keystore
+*.jks

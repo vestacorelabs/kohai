@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kohai</string>
+    <string name="r_server">Server address</string>
+    <string name="r_server_d">The address of the organization\'s Kohai, like https://kb.example.com:8443</string>
+    <string name="r_fp">Certificate fingerprint</string>
+    <string name="r_fp_d">SHA-256 of the server certificate (AA:BB:...), from Settings, server on the site. Empty when the certificate is from a public authority.</string>
+    <string name="r_lock">Only this server</string>
+    <string name="r_lock_d">People cannot connect the app to another server.</string>
+</resources>

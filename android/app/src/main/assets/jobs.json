@@ -1,0 +1,880 @@
+[
+{
+"id": "it",
+"he": "תמיכה ו-IT",
+"en": "IT and support",
+"jobs": [
+{
+"id": "helpdesk-agent",
+"en": "Helpdesk agent",
+"he": "נציג תמיכה טכנית (Helpdesk)"
+},
+{
+"id": "tier-1-support-technician",
+"en": "Tier 1 support technician",
+"he": "טכנאי תמיכה דרג 1"
+},
+{
+"id": "tier-2-support-technician",
+"en": "Tier 2 support technician",
+"he": "טכנאי תמיכה דרג 2"
+},
+{
+"id": "tier-3-support-engineer",
+"en": "Tier 3 support engineer",
+"he": "מהנדס תמיכה דרג 3"
+},
+{
+"id": "desktop-support-technician",
+"en": "Desktop support technician",
+"he": "טכנאי מחשבים"
+},
+{
+"id": "senior-desktop-support-technician",
+"en": "Senior desktop support technician",
+"he": "טכנאי מחשבים בכיר"
+},
+{
+"id": "field-it-technician",
+"en": "Field IT technician",
+"he": "טכנאי IT שטח"
+},
+{
+"id": "senior-field-it-technician",
+"en": "Senior field IT technician",
+"he": "טכנאי IT שטח בכיר"
+},
+{
+"id": "it-technician-on-site",
+"en": "IT technician (on site)",
+"he": "טכנאי IT באתר לקוח"
+},
+{
+"id": "printer-and-peripherals-technician",
+"en": "Printer and peripherals technician",
+"he": "טכנאי מדפסות וציוד היקפי"
+},
+{
+"id": "mobile-devices-technician",
+"en": "Mobile devices technician",
+"he": "טכנאי מכשירים ניידים"
+},
+{
+"id": "it-support-team-lead",
+"en": "IT support team lead",
+"he": "ראש צוות תמיכה"
+},
+{
+"id": "it-support-manager",
+"en": "IT support manager",
+"he": "מנהל תמיכה"
+},
+{
+"id": "it-manager",
+"en": "IT manager",
+"he": "מנהל IT"
+},
+{
+"id": "head-of-it",
+"en": "Head of IT",
+"he": "ראש תחום IT"
+},
+{
+"id": "cio",
+"en": "CIO",
+"he": "מנהל מערכות מידע (CIO)"
+},
+{
+"id": "it-asset-manager",
+"en": "IT asset manager",
+"he": "מנהל מלאי וציוד IT"
+},
+{
+"id": "it-project-manager",
+"en": "IT project manager",
+"he": "מנהל פרויקטים IT"
+}
+]
+},
+{
+"id": "net",
+"he": "רשתות ותקשורת",
+"en": "Networks and communication",
+"jobs": [
+{
+"id": "network-technician",
+"en": "Network technician",
+"he": "טכנאי רשתות"
+},
+{
+"id": "junior-network-engineer",
+"en": "Junior network engineer",
+"he": "מהנדס רשתות זוטר"
+},
+{
+"id": "network-engineer",
+"en": "Network engineer",
+"he": "מהנדס רשתות"
+},
+{
+"id": "senior-network-engineer",
+"en": "Senior network engineer",
+"he": "מהנדס רשתות בכיר"
+},
+{
+"id": "network-architect",
+"en": "Network architect",
+"he": "ארכיטקט רשתות"
+},
+{
+"id": "noc-operator",
+"en": "NOC operator",
+"he": "מפעיל NOC"
+},
+{
+"id": "noc-engineer",
+"en": "NOC engineer",
+"he": "מהנדס NOC"
+},
+{
+"id": "noc-shift-lead",
+"en": "NOC shift lead",
+"he": "אחראי משמרת NOC"
+},
+{
+"id": "noc-manager",
+"en": "NOC manager",
+"he": "מנהל NOC"
+},
+{
+"id": "wireless-wi-fi-engineer",
+"en": "Wireless (Wi-Fi) engineer",
+"he": "מהנדס רשתות אלחוטיות"
+},
+{
+"id": "telephony-and-voip-technician",
+"en": "Telephony and VoIP technician",
+"he": "טכנאי טלפוניה ו-VoIP"
+},
+{
+"id": "cabling-technician",
+"en": "Cabling technician",
+"he": "טכנאי תשתיות וכבילה"
+},
+{
+"id": "fiber-optics-technician",
+"en": "Fiber optics technician",
+"he": "טכנאי סיבים אופטיים"
+},
+{
+"id": "communications-manager",
+"en": "Communications manager",
+"he": "מנהל תקשורת"
+}
+]
+},
+{
+"id": "sys",
+"he": "סיסטם ושרתים",
+"en": "Systems and servers",
+"jobs": [
+{
+"id": "junior-system-administrator",
+"en": "Junior system administrator",
+"he": "איש סיסטם זוטר"
+},
+{
+"id": "system-administrator",
+"en": "System administrator",
+"he": "איש סיסטם"
+},
+{
+"id": "senior-system-administrator",
+"en": "Senior system administrator",
+"he": "איש סיסטם בכיר"
+},
+{
+"id": "windows-system-administrator",
+"en": "Windows system administrator",
+"he": "איש סיסטם Windows"
+},
+{
+"id": "linux-system-administrator",
+"en": "Linux system administrator",
+"he": "איש סיסטם Linux"
+},
+{
+"id": "virtualization-engineer",
+"en": "Virtualization engineer",
+"he": "מהנדס וירטואליזציה"
+},
+{
+"id": "storage-and-backup-engineer",
+"en": "Storage and backup engineer",
+"he": "מהנדס אחסון וגיבוי"
+},
+{
+"id": "cloud-engineer",
+"en": "Cloud engineer",
+"he": "מהנדס ענן"
+},
+{
+"id": "devops-engineer",
+"en": "DevOps engineer",
+"he": "מהנדס DevOps"
+},
+{
+"id": "site-reliability-engineer-sre",
+"en": "Site reliability engineer (SRE)",
+"he": "מהנדס SRE"
+},
+{
+"id": "hosting-support-engineer",
+"en": "Hosting support engineer",
+"he": "מהנדס תמיכה באחסון אתרים"
+},
+{
+"id": "database-administrator-dba",
+"en": "Database administrator (DBA)",
+"he": "מנהל מסדי נתונים (DBA)"
+},
+{
+"id": "infrastructure-team-lead",
+"en": "Infrastructure team lead",
+"he": "ראש צוות תשתיות"
+},
+{
+"id": "infrastructure-manager",
+"en": "Infrastructure manager",
+"he": "מנהל תשתיות"
+},
+{
+"id": "systems-architect",
+"en": "Systems architect",
+"he": "ארכיטקט מערכות"
+}
+]
+},
+{
+"id": "sec",
+"he": "אבטחת מידע וסייבר",
+"en": "Information security and cyber",
+"jobs": [
+{
+"id": "soc-analyst-tier-1",
+"en": "SOC analyst tier 1",
+"he": "אנליסט SOC דרג 1"
+},
+{
+"id": "soc-analyst-tier-2",
+"en": "SOC analyst tier 2",
+"he": "אנליסט SOC דרג 2"
+},
+{
+"id": "soc-team-lead",
+"en": "SOC team lead",
+"he": "ראש צוות SOC"
+},
+{
+"id": "security-engineer",
+"en": "Security engineer",
+"he": "מהנדס אבטחת מידע"
+},
+{
+"id": "network-security-engineer",
+"en": "Network security engineer",
+"he": "מהנדס אבטחת רשתות"
+},
+{
+"id": "firewall-administrator",
+"en": "Firewall administrator",
+"he": "מנהל חומות אש"
+},
+{
+"id": "penetration-tester",
+"en": "Penetration tester",
+"he": "בודק חוסן (PT)"
+},
+{
+"id": "incident-response-analyst",
+"en": "Incident response analyst",
+"he": "אנליסט תגובה לאירועים"
+},
+{
+"id": "grc-analyst",
+"en": "GRC analyst",
+"he": "אנליסט GRC ורגולציה"
+},
+{
+"id": "information-security-officer",
+"en": "Information security officer",
+"he": "ממונה אבטחת מידע"
+},
+{
+"id": "ciso",
+"en": "CISO",
+"he": "מנהל אבטחת מידע (CISO)"
+}
+]
+},
+{
+"id": "dev",
+"he": "פיתוח ותוכנה",
+"en": "Software and development",
+"jobs": [
+{
+"id": "junior-developer",
+"en": "Junior developer",
+"he": "מפתח זוטר"
+},
+{
+"id": "software-developer",
+"en": "Software developer",
+"he": "מפתח תוכנה"
+},
+{
+"id": "senior-software-developer",
+"en": "Senior software developer",
+"he": "מפתח תוכנה בכיר"
+},
+{
+"id": "frontend-developer",
+"en": "Frontend developer",
+"he": "מפתח Frontend"
+},
+{
+"id": "backend-developer",
+"en": "Backend developer",
+"he": "מפתח Backend"
+},
+{
+"id": "full-stack-developer",
+"en": "Full stack developer",
+"he": "מפתח Full Stack"
+},
+{
+"id": "mobile-developer",
+"en": "Mobile developer",
+"he": "מפתח אפליקציות"
+},
+{
+"id": "qa-tester",
+"en": "QA tester",
+"he": "בודק תוכנה (QA)"
+},
+{
+"id": "qa-automation-engineer",
+"en": "QA automation engineer",
+"he": "מהנדס אוטומציה (QA)"
+},
+{
+"id": "development-team-lead",
+"en": "Development team lead",
+"he": "ראש צוות פיתוח"
+},
+{
+"id": "r-d-manager",
+"en": "R&D manager",
+"he": "מנהל פיתוח"
+},
+{
+"id": "software-architect",
+"en": "Software architect",
+"he": "ארכיטקט תוכנה"
+},
+{
+"id": "product-manager",
+"en": "Product manager",
+"he": "מנהל מוצר"
+},
+{
+"id": "ux-ui-designer",
+"en": "UX/UI designer",
+"he": "מעצב UX/UI"
+}
+]
+},
+{
+"id": "data",
+"he": "דאטה ומערכות מידע",
+"en": "Data and information systems",
+"jobs": [
+{
+"id": "data-analyst",
+"en": "Data analyst",
+"he": "אנליסט נתונים"
+},
+{
+"id": "bi-developer",
+"en": "BI developer",
+"he": "מפתח BI"
+},
+{
+"id": "data-engineer",
+"en": "Data engineer",
+"he": "מהנדס נתונים"
+},
+{
+"id": "erp-consultant",
+"en": "ERP consultant",
+"he": "יועץ ERP"
+},
+{
+"id": "crm-administrator",
+"en": "CRM administrator",
+"he": "מנהל מערכת CRM"
+},
+{
+"id": "information-systems-analyst",
+"en": "Information systems analyst",
+"he": "מנתח מערכות מידע"
+}
+]
+},
+{
+"id": "field",
+"he": "שטח, התקנות ושירות",
+"en": "Field, installation and service",
+"jobs": [
+{
+"id": "field-technician",
+"en": "Field technician",
+"he": "טכנאי שטח"
+},
+{
+"id": "senior-field-technician",
+"en": "Senior field technician",
+"he": "טכנאי שטח בכיר"
+},
+{
+"id": "installation-technician",
+"en": "Installation technician",
+"he": "טכנאי התקנות"
+},
+{
+"id": "service-technician",
+"en": "Service technician",
+"he": "טכנאי שירות"
+},
+{
+"id": "maintenance-technician",
+"en": "Maintenance technician",
+"he": "טכנאי אחזקה"
+},
+{
+"id": "security-systems-technician-cctv-access-control",
+"en": "Security systems technician (CCTV, access control)",
+"he": "טכנאי מערכות מתח נמוך (מצלמות ובקרת כניסה)"
+},
+{
+"id": "alarm-and-fire-systems-technician",
+"en": "Alarm and fire systems technician",
+"he": "טכנאי מערכות אזעקה וגילוי אש"
+},
+{
+"id": "audio-visual-technician",
+"en": "Audio-visual technician",
+"he": "טכנאי אודיו-וידאו"
+},
+{
+"id": "electrician",
+"en": "Electrician",
+"he": "חשמלאי"
+},
+{
+"id": "low-voltage-installer",
+"en": "Low voltage installer",
+"he": "מתקין מתח נמוך"
+},
+{
+"id": "field-team-lead",
+"en": "Field team lead",
+"he": "ראש צוות שטח"
+},
+{
+"id": "field-service-manager",
+"en": "Field service manager",
+"he": "מנהל שירות שטח"
+},
+{
+"id": "regional-service-manager",
+"en": "Regional service manager",
+"he": "מנהל שירות אזורי"
+},
+{
+"id": "technician-dispatcher",
+"en": "Technician dispatcher",
+"he": "שבץ טכנאים"
+}
+]
+},
+{
+"id": "desk",
+"he": "מוקד ושירות לקוחות",
+"en": "Service desk and customer care",
+"jobs": [
+{
+"id": "call-center-agent",
+"en": "Call center agent",
+"he": "נציג מוקד"
+},
+{
+"id": "service-desk-dispatcher",
+"en": "Service desk dispatcher",
+"he": "מוקדן"
+},
+{
+"id": "senior-dispatcher",
+"en": "Senior dispatcher",
+"he": "מוקדן בכיר"
+},
+{
+"id": "customer-service-representative",
+"en": "Customer service representative",
+"he": "נציג שירות לקוחות"
+},
+{
+"id": "technical-customer-service-representative",
+"en": "Technical customer service representative",
+"he": "נציג שירות טכני"
+},
+{
+"id": "retention-representative",
+"en": "Retention representative",
+"he": "נציג שימור"
+},
+{
+"id": "shift-supervisor",
+"en": "Shift supervisor",
+"he": "אחראי משמרת"
+},
+{
+"id": "call-center-team-lead",
+"en": "Call center team lead",
+"he": "ראש צוות מוקד"
+},
+{
+"id": "call-center-manager",
+"en": "Call center manager",
+"he": "מנהל מוקד"
+},
+{
+"id": "customer-experience-manager",
+"en": "Customer experience manager",
+"he": "מנהל חוויית לקוח"
+},
+{
+"id": "quality-assurance-service-analyst",
+"en": "Quality assurance (service) analyst",
+"he": "בקר איכות שירות"
+}
+]
+},
+{
+"id": "ops",
+"he": "תפעול, לוגיסטיקה ורכש",
+"en": "Operations, logistics and purchasing",
+"jobs": [
+{
+"id": "warehouse-worker",
+"en": "Warehouse worker",
+"he": "עובד מחסן"
+},
+{
+"id": "storekeeper",
+"en": "Storekeeper",
+"he": "מחסנאי"
+},
+{
+"id": "logistics-coordinator",
+"en": "Logistics coordinator",
+"he": "רכז לוגיסטיקה"
+},
+{
+"id": "purchasing-agent",
+"en": "Purchasing agent",
+"he": "רכש"
+},
+{
+"id": "operations-coordinator",
+"en": "Operations coordinator",
+"he": "רכז תפעול"
+},
+{
+"id": "operations-manager",
+"en": "Operations manager",
+"he": "מנהל תפעול"
+},
+{
+"id": "fleet-manager",
+"en": "Fleet manager",
+"he": "מנהל צי רכב"
+},
+{
+"id": "driver",
+"en": "Driver",
+"he": "נהג"
+}
+]
+},
+{
+"id": "eng",
+"he": "הנדסה, ייצור ואחזקה",
+"en": "Engineering, production and maintenance",
+"jobs": [
+{
+"id": "production-worker",
+"en": "Production worker",
+"he": "עובד ייצור"
+},
+{
+"id": "production-technician",
+"en": "Production technician",
+"he": "טכנאי ייצור"
+},
+{
+"id": "electronics-technician",
+"en": "Electronics technician",
+"he": "טכנאי אלקטרוניקה"
+},
+{
+"id": "electrical-engineer",
+"en": "Electrical engineer",
+"he": "מהנדס חשמל"
+},
+{
+"id": "mechanical-engineer",
+"en": "Mechanical engineer",
+"he": "מהנדס מכונות"
+},
+{
+"id": "industrial-engineer",
+"en": "Industrial engineer",
+"he": "מהנדס תעשייה וניהול"
+},
+{
+"id": "facilities-manager",
+"en": "Facilities manager",
+"he": "מנהל אחזקה ומבנים"
+},
+{
+"id": "safety-officer",
+"en": "Safety officer",
+"he": "ממונה בטיחות"
+},
+{
+"id": "lab-technician",
+"en": "Lab technician",
+"he": "טכנאי מעבדה"
+},
+{
+"id": "process-engineer",
+"en": "Process engineer",
+"he": "מהנדס תהליך"
+}
+]
+},
+{
+"id": "biz",
+"he": "מכירות, שיווק ולקוחות",
+"en": "Sales, marketing and accounts",
+"jobs": [
+{
+"id": "sales-representative",
+"en": "Sales representative",
+"he": "איש מכירות"
+},
+{
+"id": "technical-sales-engineer",
+"en": "Technical sales engineer",
+"he": "מהנדס מכירות טכני (Presale)"
+},
+{
+"id": "account-manager",
+"en": "Account manager",
+"he": "מנהל לקוח"
+},
+{
+"id": "key-account-manager",
+"en": "Key account manager",
+"he": "מנהל לקוחות מפתח"
+},
+{
+"id": "customer-success-manager",
+"en": "Customer success manager",
+"he": "מנהל הצלחת לקוח"
+},
+{
+"id": "marketing-coordinator",
+"en": "Marketing coordinator",
+"he": "רכז שיווק"
+},
+{
+"id": "marketing-manager",
+"en": "Marketing manager",
+"he": "מנהל שיווק"
+},
+{
+"id": "sales-manager",
+"en": "Sales manager",
+"he": "מנהל מכירות"
+}
+]
+},
+{
+"id": "admin",
+"he": "מנהלה, משאבי אנוש וכספים",
+"en": "Administration, HR and finance",
+"jobs": [
+{
+"id": "office-administrator",
+"en": "Office administrator",
+"he": "מזכיר משרד"
+},
+{
+"id": "office-manager",
+"en": "Office manager",
+"he": "מנהל משרד"
+},
+{
+"id": "hr-coordinator",
+"en": "HR coordinator",
+"he": "רכז משאבי אנוש"
+},
+{
+"id": "recruiter",
+"en": "Recruiter",
+"he": "מגייס"
+},
+{
+"id": "hr-manager",
+"en": "HR manager",
+"he": "מנהל משאבי אנוש"
+},
+{
+"id": "training-and-onboarding-coordinator",
+"en": "Training and onboarding coordinator",
+"he": "רכז הדרכה וקליטה"
+},
+{
+"id": "training-manager",
+"en": "Training manager",
+"he": "מנהל הדרכה"
+},
+{
+"id": "bookkeeper",
+"en": "Bookkeeper",
+"he": "מנהל חשבונות"
+},
+{
+"id": "accountant",
+"en": "Accountant",
+"he": "רואה חשבון"
+},
+{
+"id": "finance-manager",
+"en": "Finance manager",
+"he": "מנהל כספים"
+},
+{
+"id": "legal-counsel",
+"en": "Legal counsel",
+"he": "יועץ משפטי"
+}
+]
+},
+{
+"id": "lead",
+"he": "ניהול בכיר",
+"en": "Senior management",
+"jobs": [
+{
+"id": "team-lead",
+"en": "Team lead",
+"he": "ראש צוות"
+},
+{
+"id": "department-manager",
+"en": "Department manager",
+"he": "מנהל מחלקה"
+},
+{
+"id": "division-manager",
+"en": "Division manager",
+"he": "מנהל אגף"
+},
+{
+"id": "branch-manager",
+"en": "Branch manager",
+"he": "מנהל סניף"
+},
+{
+"id": "director",
+"en": "Director",
+"he": "מנהל תחום (Director)"
+},
+{
+"id": "vp",
+"en": "VP",
+"he": "סמנכ\"ל"
+},
+{
+"id": "cto",
+"en": "CTO",
+"he": "מנהל טכנולוגיות (CTO)"
+},
+{
+"id": "coo",
+"en": "COO",
+"he": "מנהל תפעול ראשי (COO)"
+},
+{
+"id": "ceo",
+"en": "CEO",
+"he": "מנכ\"ל"
+}
+]
+},
+{
+"id": "entry",
+"he": "התחלה ולימודים",
+"en": "Entry level and studies",
+"jobs": [
+{
+"id": "intern",
+"en": "Intern",
+"he": "מתמחה (Intern)"
+},
+{
+"id": "student",
+"en": "Student",
+"he": "סטודנט"
+},
+{
+"id": "working-student",
+"en": "Working student",
+"he": "סטודנט עובד"
+},
+{
+"id": "apprentice",
+"en": "Apprentice",
+"he": "חניך מקצועי"
+},
+{
+"id": "trainee",
+"en": "Trainee",
+"he": "עובד בהכשרה"
+},
+{
+"id": "junior-entry-level",
+"en": "Junior (entry level)",
+"he": "עובד זוטר בתחילת דרך"
+},
+{
+"id": "volunteer",
+"en": "Volunteer",
+"he": "מתנדב"
+}
+]
+}
+]

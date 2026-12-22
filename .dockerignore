@@ -1,0 +1,10 @@
+data
+demo
+spec
+tests
+client
+.env
+*.md
+__pycache__
+offline
+release
