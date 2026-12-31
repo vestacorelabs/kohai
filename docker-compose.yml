@@ -1,0 +1,59 @@
+# Kohai. Mailpit (a test inbox that catches every email) runs only with the "demo" profile:
+#   install.sh --demo  ->  docker compose --profile demo up -d
+# In an organization there is no Mailpit; email waits in the queue until the mail server is set in Settings.
+# install.sh writes .env with the host names, the address, the time zone and the Mailpit password.
+services:
+  app:
+    build: .
+    image: kohai:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # empty in an organization (mail waits until Settings has a server); "mailpit" with --demo
+      SMTP_HOST: ${KOHAI_SMTP_HOST:-}
+      SMTP_PORT: ${KOHAI_SMTP_PORT:-587}
+      KOHAI_BACKUP_DIR: /backups
+    ports:
+      - "${PORT:-8443}:8080"
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+      - ${BACKUP_DIR:-./backups}:/backups
+    # least privilege: no root, no extra capabilities, nothing written outside /data, /backups and /tmp
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # resource limits, sized for a 4-core 8 GB machine: room for the site, the search index and one video
+    # conversion (ffmpeg uses 2 threads), with the rest left to the system. Change them in .env if needed.
+    mem_limit: ${KOHAI_MEM_LIMIT:-4g}
+    cpus: ${KOHAI_CPUS:-3}
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "5"}
+
+  mailpit:
+    profiles: ["demo"]   # started only with: docker compose --profile demo up -d
+    # a fixed release line, not "latest" (security fixes still arrive within v1.34)
+    image: axllent/mailpit:v1.34
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "2000"
+      MP_MAX_AGE: 14d
+      # the inbox holds temporary passwords and sign-in codes, so it has a password
+      MP_UI_AUTH: "admin:${MAILPIT_UI_PASS:?install.sh sets MAILPIT_UI_PASS}"
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+    volumes:
+      - mailpit-data:/data
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  mailpit-data:

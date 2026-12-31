@@ -1,0 +1,787 @@
+{
+ "id": "it-field",
+ "v": 1,
+ "title": {
+  "he": "טכנאי IT ושטח: בסיס",
+  "en": "IT and field technician: the basics"
+ },
+ "desc": {
+  "he": "היסודות של עבודת שטח: קריאות, רשת, הדפסה, חשבונות נעולים ונוזקות. כל מדריך כתוב לפי תיעוד רשמי של יצרנים וגופי אבטחה, והמקורות בסופו.",
+  "en": "The basics of field work: tickets, network, printing, locked accounts and malware. Each guide follows official vendor and security documentation, with the sources at the end. The guides are in Hebrew."
+ },
+ "job": {
+  "he": "טכנאי IT",
+  "en": "IT technician"
+ },
+ "cats": [
+  {
+   "key": "net",
+   "icon": "lan",
+   "name": {
+    "he": "רשת",
+    "en": "Network"
+   }
+  },
+  {
+   "key": "print",
+   "icon": "print",
+   "name": {
+    "he": "מדפסות",
+    "en": "Printers"
+   }
+  },
+  {
+   "key": "pc",
+   "icon": "desktop_windows",
+   "name": {
+    "he": "מחשבים",
+    "en": "Computers"
+   }
+  },
+  {
+   "key": "sec",
+   "icon": "security",
+   "name": {
+    "he": "אבטחת מידע",
+    "en": "Security"
+   }
+  },
+  {
+   "key": "proc",
+   "icon": "description",
+   "name": {
+    "he": "נהלים",
+    "en": "Procedures"
+   }
+  }
+ ],
+ "posts": [
+  {
+   "key": "ticket",
+   "cat": "proc",
+   "type": "guide",
+   "icon": "description",
+   "title": "פתיחת קריאה ותיעוד תקלה",
+   "when": "בכל פנייה, גם בשאלה קצרה שנפתרה בטלפון.",
+   "tags": [
+    "נהלים",
+    "קריאות"
+   ],
+   "need": [
+    "גישה למערכת הקריאות של הארגון"
+   ],
+   "steps": [
+    [
+     "person",
+     "פותחים קריאה ורושמים מי פנה",
+     "שם, יחידה, טלפון ומיקום. גם פנייה קצרה נרשמת: בלי רישום אי אפשר לדעת כמה פעמים אותה תקלה חוזרת."
+    ],
+    [
+     "description",
+     "מתארים מה קורה במילים של המשתמש",
+     "מה ניסה לעשות, מה קרה בפועל, ומה הודעת השגיאה המדויקת. צילום מסך של השגיאה עדיף על תיאור."
+    ],
+    [
+     "devices",
+     "רושמים על מה מדובר",
+     "שם המחשב או מספר הנכס, מערכת ההפעלה, והאם זה קורה רק אצלו או אצל כמה אנשים. תקלה אצל כמה אנשים היא כנראה תקלה בשרת או ברשת, לא בעמדה."
+    ],
+    [
+     "checklist",
+     "רושמים כל מה שבדקתם ועשיתם",
+     "גם מה שלא עזר. מי שממשיך את הקריאה אחריכם לא יחזור על אותן בדיקות, ואם צריך להעביר לדרג הבא, הקריאה מראה למה."
+    ],
+    [
+     "task_alt",
+     "סוגרים עם מה שפתר",
+     "בסגירה כותבים את הפתרון במשפט אחד. אם זה פתרון שיחזור, כדאי לכתוב ממנו מדריך כאן."
+    ]
+   ],
+   "links": [
+    {
+     "t": "Microsoft Learn · cc543282(v=technet.10)",
+     "u": "https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc543282(v=technet.10)"
+    }
+   ]
+  },
+  {
+   "key": "nonet",
+   "cat": "net",
+   "type": "guide",
+   "icon": "lan",
+   "title": "אין רשת בעמדה: אבחון לפי הסדר",
+   "when": "כשמחשב אחד לא מגיע לאינטרנט או לשרתים, ושאר המחשבים עובדים.",
+   "tags": [
+    "רשת",
+    "Windows",
+    "אבחון"
+   ],
+   "need": [
+    "שורת פקודה (cmd) במחשב"
+   ],
+   "steps": [
+    [
+     "cable",
+     "בודקים את החיבור הפיזי",
+     "הכבל מחובר בשני הצדדים, ונורית הרשת בכרטיס או בשקע דולקת. בלי נורית אין טעם להמשיך לפקודות: קודם מחליפים כבל או שקע."
+    ],
+    [
+     "terminal",
+     "מריצים ipconfig /all",
+     "מסתכלים על הכתובת, מסכת הרשת, השער (Default Gateway) ושרתי ה-DNS. כתובת שמתחילה ב-169.254 היא סימן שהמחשב לא קיבל כתובת מה-DHCP (יש על זה מדריך נפרד)."
+    ],
+    [
+     "swap_horiz",
+     "בודקים את רכיב הרשת של המחשב עצמו",
+     "מריצים:\nping 127.0.0.1\nאם זה נכשל, הבעיה בהגדרות הרשת של המחשב עצמו ולא ברשת."
+    ],
+    [
+     "router",
+     "בודקים את השער",
+     "שולחים ping לכתובת ה-Default Gateway מהשלב הקודם. אם יש תשובה, המחשב מדבר עם הרשת המקומית. שימו לב: יש נתבים וחומות אש שלא עונים ל-ping, אז כישלון לא תמיד אומר תקלה."
+    ],
+    [
+     "dns",
+     "בודקים שמות מול כתובות",
+     "שולחים ping לכתובת IP של שרת, ואחר כך לשם שלו. אם לפי כתובת זה עובד ולפי שם לא, הבעיה בתרגום השמות (DNS) ולא בחיבור. בודקים את השם עם:\nnslookup <name>"
+    ],
+    [
+     "edit_note",
+     "מתעדים בקריאה",
+     "רושמים מה עבד ומה לא בכל שלב. זה מראה בדיוק איפה זה נשבר."
+    ]
+   ],
+   "links": [
+    {
+     "t": "Microsoft TechNet · Cc940095.aspx",
+     "u": "https://technet.microsoft.com/en-us/library/Cc940095.aspx"
+    },
+    {
+     "t": "Microsoft Learn · troubleshoot-dns-client",
+     "u": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client"
+    },
+    {
+     "t": "Microsoft Learn · 8-examine-tools-troubleshooting-network-connections",
+     "u": "https://learn.microsoft.com/en-us/training/modules/configure-ip-network-connectivity/8-examine-tools-troubleshooting-network-connections"
+    }
+   ]
+  },
+  {
+   "key": "apipa",
+   "cat": "net",
+   "type": "guide",
+   "icon": "lan",
+   "title": "כתובת 169.254: המחשב לא קיבל כתובת מהרשת",
+   "when": "כש-ipconfig מראה כתובת שמתחילה ב-169.254.",
+   "tags": [
+    "רשת",
+    "DHCP"
+   ],
+   "need": [],
+   "steps": [
+    [
+     "info",
+     "מה זה אומר",
+     "כשמחשב מוגדר לקבל כתובת אוטומטית ואף שרת DHCP לא ענה, Windows נותן לעצמו כתובת מהטווח 169.254.0.0/16 (נקרא APIPA). עם כתובת כזו אפשר לדבר רק עם מחשבים באותה רשת מקומית, לא עם האינטרנט ולא עם רשתות אחרות."
+    ],
+    [
+     "cable",
+     "קודם הכבל והשקע",
+     "בודקים נורית בשקע ובכרטיס, ומחליפים כבל. כבל או שקע תקולים הם הסיבה הנפוצה."
+    ],
+    [
+     "refresh",
+     "מבקשים כתובת מחדש",
+     "בשורת פקודה: ipconfig /release ואחריו ipconfig /renew."
+    ],
+    [
+     "groups",
+     "בודקים אם זה רק המחשב הזה",
+     "אם גם מחשבים אחרים באותו מקום מקבלים 169.254, הבעיה ב-DHCP או במתג, ומעבירים לצוות התשתיות."
+    ],
+    [
+     "warning",
+     "מחשב עם כתובת קבועה",
+     "גם מחשב עם כתובת קבועה יכול לעבור ל-169.254 כשיש התנגשות כתובות ברשת. במקרה כזה בודקים שאין מכשיר אחר עם אותה כתובת."
+    ]
+   ],
+   "links": [
+    {
+     "t": "SANS Internet Storm Center · 28380",
+     "u": "https://isc.sans.edu/diary/Windows+Fixed+IPv4+Addresses+and+APIPA/28380"
+    },
+    {
+     "t": "Microsoft Support · 220874",
+     "u": "https://support.microsoft.com/kb/220874"
+    }
+   ]
+  },
+  {
+   "key": "ipconfig",
+   "cat": "net",
+   "type": "guide",
+   "icon": "lan",
+   "title": "פקודות ipconfig שטכנאי משתמש בהן",
+   "when": "לקרוא את הגדרות הרשת, לבקש כתובת חדשה או לנקות זיכרון שמות.",
+   "tags": [
+    "רשת",
+    "Windows",
+    "פקודות"
+   ],
+   "need": [
+    "שורת פקודה (cmd)"
+   ],
+   "steps": [
+    [
+     "terminal",
+     "ipconfig /all",
+     "מציג את כל הגדרות הרשת של כל הכרטיסים: כתובת, מסכה, שער, שרתי DNS, וכתובת ה-MAC. זו הפקודה הראשונה בכל אבחון רשת."
+    ],
+    [
+     "logout",
+     "ipconfig /release",
+     "משחרר את הכתובת שהמחשב קיבל מה-DHCP. אחרי הפקודה המחשב בלי רשת עד שמבקשים כתובת חדשה."
+    ],
+    [
+     "login",
+     "ipconfig /renew",
+     "מבקש כתובת מה-DHCP. בדרך כלל מריצים release ואחריו renew."
+    ],
+    [
+     "cleaning_services",
+     "ipconfig /flushdns",
+     "מוחק את זיכרון השמות (DNS) של המחשב. שימושי כשאתר או שרת עברו לכתובת חדשה והמחשב עדיין פונה לישנה."
+    ],
+    [
+     "visibility",
+     "ipconfig /displaydns",
+     "מציג מה שמור בזיכרון השמות כרגע."
+    ],
+    [
+     "save",
+     "שומרים את הפלט לקריאה",
+     "הפקודה הזו שומרת את התוצאה לקובץ, שאפשר לצרף לקריאה:\nipconfig /all > ipconfig.txt"
+    ]
+   ],
+   "links": [
+    {
+     "t": "Microsoft Learn · ipconfig",
+     "u": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+    },
+    {
+     "t": "Microsoft TechNet · cc938688.aspx",
+     "u": "https://technet.microsoft.com/en-us/library/cc938688.aspx"
+    }
+   ]
+  },
+  {
+   "key": "spooler",
+   "cat": "print",
+   "type": "guide",
+   "icon": "print",
+   "title": "תור הדפסה תקוע: ניקוי ה-Spooler",
+   "when": "מסמך נתקע בתור ו\"ביטול\" לא מוחק אותו, וכל ההדפסות אחריו מחכות.",
+   "tags": [
+    "מדפסות",
+    "Windows"
+   ],
+   "need": [
+    "הרשאות מנהל במחשב"
+   ],
+   "steps": [
+    [
+     "cancel",
+     "קודם מנסים לבטל רגיל",
+     "פותחים את תור המדפסת ומבטלים את המסמך. אם הוא נשאר במצב \"מוחק\", ממשיכים."
+    ],
+    [
+     "stop_circle",
+     "עוצרים את שירות ההדפסה",
+     "לוחצים Win+R, כותבים services.msc, מוצאים את Print Spooler ובוחרים Stop. כל עוד השירות רץ, הקבצים התקועים נעולים."
+    ],
+    [
+     "folder_delete",
+     "מוחקים את הקבצים התקועים",
+     "פותחים C:\\Windows\\System32\\spool\\PRINTERS ומוחקים את כל מה שבתוכה. לא את התיקייה עצמה.",
+     "זה מוחק את כל ההדפסות שבתור, לא רק את התקועה. מודיעים למשתמש."
+    ],
+    [
+     "play_circle",
+     "מפעילים את השירות מחדש",
+     "חוזרים ל-services.msc ובוחרים Start ב-Print Spooler."
+    ],
+    [
+     "terminal",
+     "אותו דבר בשורת פקודה (כמנהל)",
+     "אותם 3 שלבים בפקודות:\nnet stop spooler\ndel %systemroot%\\System32\\spool\\printers\\* /Q\nnet start spooler"
+    ],
+    [
+     "task_alt",
+     "מדפיסים דף ניסיון",
+     "מוודאים שההדפסה הבאה יוצאת."
+    ]
+   ],
+   "links": [
+    {
+     "t": "Microsoft Support · 5075801",
+     "u": "https://support.microsoft.com/en-us/kb/5075801"
+    }
+   ]
+  },
+  {
+   "key": "t568b",
+   "cat": "net",
+   "type": "guide",
+   "icon": "cable",
+   "title": "חיבור כבל רשת לפי T568B ובדיקה",
+   "when": "כשמחברים מחבר RJ45 או שקע קיסטון חדש.",
+   "tags": [
+    "רשת",
+    "כבילה"
+   ],
+   "need": [
+    "כבל, מחבר RJ45 או קיסטון",
+    "מכבש (קרימפר) או כלי לחיצה",
+    "בודק כבלים"
+   ],
+   "steps": [
+    [
+     "content_cut",
+     "מקלפים את המעטפת",
+     "בערך 2-3 ס\"מ, בלי לחתוך את הבידוד של החוטים עצמם."
+    ],
+    [
+     "palette",
+     "מסדרים לפי T568B",
+     "מפין 1 עד 8: לבן-כתום, כתום, לבן-ירוק, כחול, לבן-כחול, ירוק, לבן-חום, חום. מחזיקים את המחבר עם התפס כלפי מטה והמגעים כלפיכם: פין 1 משמאל."
+    ],
+    [
+     "compare_arrows",
+     "אותו תקן בשני הקצוות",
+     "כבל רגיל מחובר באותו תקן בשני הצדדים. ההבדל בין T568A ל-T568B הוא רק שהזוג הכתום והזוג הירוק מתחלפים, אז לא מערבבים באותו כבל."
+    ],
+    [
+     "compress",
+     "מקצרים ולוחצים",
+     "גוזמים את החוטים ישר, מכניסים עד הסוף כך שהצבעים נראים דרך המחבר, ולוחצים."
+    ],
+    [
+     "fact_check",
+     "בודקים עם בודק כבלים",
+     "כל 8 הנוריות נדלקות לפי הסדר בשני הצדדים. נורית שלא נדלקה או סדר הפוך = לחתוך ולחבר מחדש."
+    ]
+   ],
+   "links": [
+    {
+     "t": "Monoprice · ethernet-connector-wiring-t568a-t568b-more",
+     "u": "https://www.monoprice.com/p/resources/ethernet-connector-wiring-t568a-t568b-more"
+    },
+    {
+     "t": "en.wikipedia.org · EIA-568",
+     "u": "https://en.wikipedia.org/wiki/TIA/EIA-568"
+    }
+   ]
+  },
+  {
+   "key": "adunlock",
+   "cat": "pc",
+   "type": "guide",
+   "icon": "desktop_windows",
+   "title": "חשבון נעול או סיסמה שנשכחה ב-Active Directory",
+   "when": "משתמש לא מצליח להיכנס לדומיין, או שהחשבון ננעל אחרי ניסיונות שגויים.",
+   "tags": [
+    "משתמשים",
+    "Windows",
+    "AD"
+   ],
+   "need": [
+    "הרשאה לאפס סיסמאות ולשחרר נעילה (לפי מה שהוגדר לכם)",
+    "כלי Active Directory Users and Computers"
+   ],
+   "steps": [
+    [
+     "badge",
+     "מוודאים שזה באמת האדם",
+     "לפני כל איפוס מזהים את הפונה לפי הנוהל של הארגון. איפוס סיסמה לאדם הלא נכון הוא דרך נפוצה לפרוץ לחשבון."
+    ],
+    [
+     "search",
+     "פותחים את הכלי ומוצאים את המשתמש",
+     "לוחצים Win+R, כותבים dsa.msc, ומחפשים את המשתמש לפי השם."
+    ],
+    [
+     "lock_open",
+     "חשבון נעול: משחררים",
+     "מאפייני המשתמש, לשונית Account, מסמנים Unlock account ומאשרים. אם החשבון רק ננעל, לא צריך לאפס סיסמה."
+    ],
+    [
+     "password",
+     "סיסמה שנשכחה: מאפסים",
+     "לחיצה ימנית על המשתמש, Reset Password, מקלידים סיסמה זמנית ומסמנים שיחליף אותה בכניסה הבאה (User must change password at next logon)."
+    ],
+    [
+     "warning",
+     "ננעל שוב ושוב?",
+     "כנראה מכשיר כלשהו (טלפון עם מייל, כונן ממופה) מנסה סיסמה ישנה. מבקשים מהמשתמש לעדכן את הסיסמה בכל המכשירים."
+    ]
+   ],
+   "links": [
+    {
+     "t": "Microsoft Learn · manage-user-accounts-in-windows-server",
+     "u": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage-user-accounts-in-windows-server"
+    },
+    {
+     "t": "Microsoft TechNet · dd145547.aspx",
+     "u": "https://technet.microsoft.com/en-us/library/dd145547.aspx"
+    }
+   ]
+  },
+  {
+   "key": "malware",
+   "cat": "sec",
+   "type": "guide",
+   "icon": "security",
+   "title": "חשד לנוזקה או כופרה במחשב: מה עושים קודם",
+   "when": "קבצים הפכו ללא קריאים, הופיעה הודעת כופר, או שהמחשב מתנהג בצורה חשודה.",
+   "tags": [
+    "אבטחת מידע",
+    "אירוע"
+   ],
+   "need": [
+    "הטלפון של אחראי אבטחת המידע או של הדרג הבא"
+   ],
+   "steps": [
+    [
+     "lan",
+     "מבודדים את המחשב מהרשת",
+     "מנתקים את כבל הרשת ומכבים Wi-Fi ו-Bluetooth. המטרה: שהנוזקה לא תעבור למחשבים ולשרתים אחרים."
+    ],
+    [
+     "power_settings_new",
+     "לא מכבים אם אפשר לנתק",
+     "לפי המדריך של CISA, מכבים את המחשב רק כשאי אפשר לנתק אותו מהרשת. כיבוי מוחק ראיות שעוזרות לחקירה."
+    ],
+    [
+     "photo_camera",
+     "מצלמים את המסך בטלפון",
+     "את הודעת הכופר או השגיאה. לא בצילום מסך של המחשב עצמו."
+    ],
+    [
+     "call",
+     "מדווחים מיד, בטלפון",
+     "לאחראי אבטחת המידע או לדרג הבא. בטלפון ולא במייל מהמחשב, כי ייתכן שהתוקף רואה את המייל."
+    ],
+    [
+     "block",
+     "לא מוחקים ולא מנקים לבד",
+     "לא מריצים כלי ניקוי, לא משחזרים ולא מתקינים מחדש עד שמי שאחראי מחליט. אם עוד מחשבים נראים נגועים, מדווחים על כולם."
+    ]
+   ],
+   "links": [
+    {
+     "t": "CISA · Ransomware_Response_Checklist_508.pdf",
+     "u": "https://www.cisa.gov/sites/default/files/publications/Ransomware_Response_Checklist_508.pdf"
+    },
+    {
+     "t": "CISA · ive-been-hit-ransomware",
+     "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+    }
+   ]
+  },
+  {
+   "key": "mapdrive",
+   "cat": "pc",
+   "type": "guide",
+   "icon": "desktop_windows",
+   "title": "מיפוי כונן רשת",
+   "when": "משתמש צריך גישה קבועה לתיקייה משותפת בשרת.",
+   "tags": [
+    "Windows",
+    "קבצים"
+   ],
+   "need": [
+    "הנתיב של התיקייה, למשל \\\\server\\share",
+    "הרשאה של המשתמש לתיקייה"
+   ],
+   "steps": [
+    [
+     "folder_open",
+     "דרך סייר הקבצים",
+     "פותחים את הסייר (Win+E), בוחרים This PC, ובתפריט בוחרים Map network drive. בוחרים אות, מקלידים את הנתיב, ומסמנים Reconnect at sign-in כדי שהכונן יחזור אחרי הפעלה מחדש."
+    ],
+    [
+     "terminal",
+     "דרך שורת פקודה",
+     "מריצים בחלון רגיל של המשתמש, לא כמנהל, כי כונן שממופה כמנהל לא יופיע לו בסייר:\nnet use S: \\\\server\\share /persistent:yes"
+    ],
+    [
+     "link_off",
+     "הסרת מיפוי",
+     "לחיצה ימנית על הכונן ובחירה ב-Disconnect, או בפקודה:\nnet use S: /delete"
+    ],
+    [
+     "error",
+     "\"אין גישה\" או בקשת סיסמה",
+     "בודקים שלמשתמש יש הרשאה לתיקייה, ושהוא מחובר לרשת של הארגון (או ל-VPN)."
+    ]
+   ],
+   "links": [
+    {
+     "t": "CompTIA · how-to-map-network-drives",
+     "u": "https://www.comptia.org/en-us/blog/how-to-map-network-drives/"
+    },
+    {
+     "t": "Microsoft Support · 4471218",
+     "u": "https://support.microsoft.com/en-us/kb/4471218"
+    }
+   ]
+  },
+  {
+   "key": "esd",
+   "cat": "pc",
+   "type": "guide",
+   "icon": "desktop_windows",
+   "title": "פתיחת מחשב: חשמל סטטי ובטיחות",
+   "when": "לפני כל החלפת זיכרון, דיסק או כרטיס בתוך מחשב.",
+   "tags": [
+    "חומרה",
+    "בטיחות"
+   ],
+   "need": [
+    "רצועת יד נגד חשמל סטטי (מומלץ)",
+    "שקית אנטי-סטטית לרכיבים"
+   ],
+   "steps": [
+    [
+     "power_off",
+     "מכבים ומנתקים",
+     "מכבים, מחכים שהנוריות והמאווררים ייעצרו, ומוציאים את כבל החשמל. במחשב נייד גם את המטען, ואת הסוללה כשאפשר."
+    ],
+    [
+     "electric_bolt",
+     "פורקים חשמל סטטי מהגוף",
+     "נוגעים בחלק מתכת לא צבוע של המחשב, או לובשים רצועת יד מחוברת לגוף המחשב לאורך כל העבודה."
+    ],
+    [
+     "back_hand",
+     "מחזיקים רכיבים בקצוות",
+     "לא נוגעים במגעים המוזהבים, בפינים או במעגלים. זיכרון, כרטיסים ומעבדים מחזיקים בשוליים."
+    ],
+    [
+     "inventory_2",
+     "רכיבים בשקית אנטי-סטטית",
+     "רכיב חדש נשאר בשקית עד ההתקנה, ורכיב שהוצא נכנס לשקית או למשטח אנטי-סטטי."
+    ],
+    [
+     "dry",
+     "סביבת העבודה",
+     "משטח יציב, רצוי לא על שטיח, ובלי בגדים סינתטיים כמו פליז. פריקה שלא מרגישים יכולה להרוס זיכרון או לוח אם."
+    ]
+   ],
+   "links": [
+    {
+     "t": "Dell · esd",
+     "u": "https://www.dell.com/support/kbdoc/en-us/000137973/esd"
+    }
+   ]
+  }
+ ],
+ "drills": [
+  {
+   "key": "netbasics",
+   "cat": "net",
+   "kind": "quiz",
+   "title": "רשת בעמדה: אבחון ראשון",
+   "desc": "שאלות על המדריכים של רשת בעמדה, כתובת 169.254 ו-ipconfig.",
+   "items": [
+    {
+     "t": "one",
+     "q": "מחשב קיבל את הכתובת 169.254.12.7. מה זה אומר?",
+     "opts": [
+      "המחשב לא קיבל כתובת משרת DHCP",
+      "המחשב מחובר לאינטרנט דרך נתב אחר",
+      "זו כתובת קבועה שהוגדרה ביד",
+      "המחשב בתוך VPN"
+     ],
+     "key": 0
+    },
+    {
+     "t": "one",
+     "q": "ping לכתובת IP של שרת מצליח, אבל ping לשם של השרת נכשל. איפה כנראה הבעיה?",
+     "opts": [
+      "בכבל הרשת",
+      "בתרגום שמות (DNS)",
+      "בשער (Default Gateway)",
+      "בכרטיס הרשת"
+     ],
+     "key": 1
+    },
+    {
+     "t": "one",
+     "q": "מה עושה ipconfig /flushdns?",
+     "opts": [
+      "מבקש כתובת חדשה מה-DHCP",
+      "מוחק את זיכרון השמות של המחשב",
+      "מכבה את כרטיס הרשת",
+      "מציג את כל הגדרות הרשת"
+     ],
+     "key": 1
+    },
+    {
+     "t": "order",
+     "q": "מסדרים את שלבי האבחון לפי הסדר",
+     "opts": [
+      "בודקים כבל ונוריות",
+      "ipconfig /all",
+      "ping לשער",
+      "ping לשם של שרת"
+     ]
+    },
+    {
+     "t": "tf",
+     "q": "אם ping לשער נכשל, זה תמיד אומר שאין חיבור לרשת.",
+     "key": false
+    },
+    {
+     "t": "text",
+     "q": "מה מריצים בשורת פקודה כדי לבקש כתובת חדשה מה-DHCP?",
+     "key": [
+      "ipconfig /renew",
+      "ipconfig /release ואז ipconfig /renew"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "safety",
+   "cat": "sec",
+   "kind": "quiz",
+   "title": "בטיחות ואבטחה בשטח",
+   "desc": "כבילה, חשמל סטטי, אירוע נוזקה ואיפוס סיסמה.",
+   "items": [
+    {
+     "t": "one",
+     "q": "מה הצבע של פין 1 בתקן T568B?",
+     "opts": [
+      "לבן-כתום",
+      "לבן-ירוק",
+      "כחול",
+      "חום"
+     ],
+     "key": 0
+    },
+    {
+     "t": "one",
+     "q": "מחשב עם הודעת כופר. מה הדבר הראשון?",
+     "opts": [
+      "לנתק אותו מהרשת",
+      "להריץ אנטי-וירוס",
+      "לשחזר מגיבוי",
+      "לכבות ולהדליק"
+     ],
+     "key": 0
+    },
+    {
+     "t": "tf",
+     "q": "לפני איפוס סיסמה מזהים את הפונה לפי נוהל הארגון.",
+     "key": true
+    },
+    {
+     "t": "many",
+     "q": "מה עושים לפני שמחליפים זיכרון במחשב? (כל התשובות הנכונות)",
+     "opts": [
+      "מכבים ומנתקים מהחשמל",
+      "נוגעים במתכת לא צבועה או לובשים רצועת יד",
+      "מחזיקים את הזיכרון במגעים המוזהבים",
+      "משאירים רכיב חדש בשקית עד ההתקנה"
+     ],
+     "key": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "t": "text",
+     "mode": "points",
+     "q": "חשבון של משתמש ננעל שוב ושוב גם אחרי שחרור. מה כנראה הסיבה ומה עושים?",
+     "points": [
+      "מכשיר אחר מנסה להתחבר עם סיסמה ישנה",
+      "לעדכן את הסיסמה בכל המכשירים של המשתמש"
+     ],
+     "need": 1
+    }
+   ]
+  }
+ ],
+ "path": [
+  {
+   "stage": "day",
+   "kind": "note",
+   "he": "מכירים את מערכת הקריאות של הארגון ואת מי פונים בדרג הבא",
+   "en": "Get to know the ticket system and who the next tier is"
+  },
+  {
+   "stage": "day",
+   "post": "ticket"
+  },
+  {
+   "stage": "day",
+   "post": "esd"
+  },
+  {
+   "stage": "day",
+   "post": "nonet"
+  },
+  {
+   "stage": "week",
+   "post": "apipa"
+  },
+  {
+   "stage": "week",
+   "post": "ipconfig"
+  },
+  {
+   "stage": "week",
+   "post": "spooler"
+  },
+  {
+   "stage": "week",
+   "kind": "task",
+   "he": "לנקות תור הדפסה במחשב בדיקה ולצלם את תיקיית PRINTERS הריקה",
+   "en": "Clear a print queue on a test computer and photo the empty PRINTERS folder",
+   "photo": 1
+  },
+  {
+   "stage": "week",
+   "post": "mapdrive"
+  },
+  {
+   "stage": "week",
+   "drill": "netbasics"
+  },
+  {
+   "stage": "month",
+   "post": "t568b"
+  },
+  {
+   "stage": "month",
+   "kind": "task",
+   "he": "לחבר מחבר RJ45 לפי T568B, לבדוק בבודק כבלים ולצלם",
+   "en": "Crimp an RJ45 to T568B, check it with a tester and take a photo",
+   "photo": 1
+  },
+  {
+   "stage": "month",
+   "post": "adunlock"
+  },
+  {
+   "stage": "month",
+   "post": "malware"
+  },
+  {
+   "stage": "month",
+   "drill": "safety"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "payload": {
+  "latest": "1.0",
+  "notes": {"he": "הגרסה הראשונה.", "en": "The first release."},
+  "mode": "open"
+ }
+}

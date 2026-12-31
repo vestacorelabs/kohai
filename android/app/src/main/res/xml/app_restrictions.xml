@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Managed configuration: an organization's device management (Intune, Google Endpoint, Workspace ONE) sets these
+     for the work profile. The values are shown on the site in Settings, server. -->
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction android:key="server_url" android:title="@string/r_server" android:description="@string/r_server_d"
+        android:restrictionType="string" android:defaultValue="" />
+    <restriction android:key="cert_sha256" android:title="@string/r_fp" android:description="@string/r_fp_d"
+        android:restrictionType="string" android:defaultValue="" />
+    <restriction android:key="lock_server" android:title="@string/r_lock" android:description="@string/r_lock_d"
+        android:restrictionType="bool" android:defaultValue="false" />
+</restrictions>

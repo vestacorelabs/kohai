@@ -1,0 +1,96 @@
+Kohai
+Copyright (c) 2026 Vesta Core Labs
+
+Kohai itself is released under the GNU Affero General Public License v3.0; the full
+text is in LICENSE.
+
+It ships with work by other people, under licenses of their own. Those licenses
+apply to that work wherever it goes, including in any copy or fork of this
+repository, and the notices below travel with it.
+
+
+--------------------------------------------------------------------------------
+IBM Plex Sans Hebrew and IBM Plex Mono
+--------------------------------------------------------------------------------
+Files:      web/fonts/ibm-plex-*.woff2
+Author:     IBM Corp., https://github.com/IBM/plex
+Copyright:  Copyright 2017 IBM Corp.
+License:    SIL Open Font License, Version 1.1; the full text is in web/fonts/OFL.txt
+            https://openfontlicense.org/open-font-license-official-text/
+Changes:    None. The woff2 subsets published by the fontsource project.
+
+
+--------------------------------------------------------------------------------
+Heebo
+--------------------------------------------------------------------------------
+Files:      web/fonts/heebo-*.woff2
+Author:     The Heebo Project Authors, https://github.com/OdedEzer/heebo
+Copyright:  Copyright 2014 The Heebo Project Authors
+License:    SIL Open Font License, Version 1.1; the full text is in web/fonts/OFL.txt
+            https://openfontlicense.org/open-font-license-official-text/
+Changes:    None. The woff2 subsets published by the fontsource project.
+
+
+--------------------------------------------------------------------------------
+Doto
+--------------------------------------------------------------------------------
+Files:      web/fonts/doto-*.woff2
+Author:     The Doto Project Authors, https://github.com/oliverlalan/Doto
+License:    SIL Open Font License, Version 1.1; the full text is in web/fonts/OFL.txt
+            https://openfontlicense.org/open-font-license-official-text/
+Changes:    None. The woff2 subsets published by the fontsource project.
+
+
+--------------------------------------------------------------------------------
+Material Symbols Rounded
+--------------------------------------------------------------------------------
+Files:      web/fonts/ms-rounded.woff2 (changed: a subset, only the icons Kohai shows, made by tools/subset_icons.py)
+            tools/fonts/ms-rounded-full.woff2 (the file as published)
+Author:     Google LLC, https://github.com/google/material-design-icons
+License:    Apache License, Version 2.0; the full text is in web/fonts/LICENSE-Apache-2.0.txt
+            https://www.apache.org/licenses/LICENSE-2.0
+Changes:    web/fonts/ms-rounded.woff2 is a subset of the published file: the glyphs of the icons Kohai shows
+            are kept and the others removed. No glyph is altered. tools/fonts/ms-rounded-full.woff2 is unchanged.
+Note:       The category icons use symbols from this font, among them "android" (the Android robot) and
+            "terminal" (used for Linux). The Android robot is reproduced or modified from work created and
+            shared by Google and used according to terms described in the Creative Commons 3.0 Attribution
+            License (https://creativecommons.org/licenses/by/3.0/). Android is a trademark of Google LLC.
+            Linux is the registered trademark of Linus Torvalds. Windows is a trademark of the Microsoft
+            group of companies. Kohai is not affiliated with or endorsed by them.
+
+
+--------------------------------------------------------------------------------
+PDF.js
+--------------------------------------------------------------------------------
+Files:      web/pdfjs/
+Author:     Mozilla and the PDF.js contributors, https://github.com/mozilla/pdf.js
+Version:    pdfjs-dist 6.5.438, legacy build
+License:    Apache License, Version 2.0; the full text is in web/pdfjs/LICENSE
+Changes:    The scripting engine is left out. The viewer inside the page is Kohai's own.
+
+
+--------------------------------------------------------------------------------
+The list of common passwords
+--------------------------------------------------------------------------------
+Files:      app/data/common-passwords.txt.gz
+Source:     The NCSC list of the most used passwords, as published in SecLists,
+            https://github.com/danielmiessler/SecLists
+License:    MIT License, Copyright (c) 2018 Daniel Miessler
+Changes:    Only the passwords of 8 characters and longer, compressed.
+
+
+--------------------------------------------------------------------------------
+Language models downloaded at install time
+--------------------------------------------------------------------------------
+The installer downloads one of these into the data folder, checked against a fixed
+SHA-256. They are not part of this repository and are not covered by its license.
+
+  bge-m3 (quantized ONNX), by BAAI, the ONNX export by Xenova
+    https://huggingface.co/Xenova/bge-m3
+    License: MIT
+
+  paraphrase-multilingual-MiniLM-L12-v2 (quantized ONNX), by sentence-transformers
+    https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    License: Apache License, Version 2.0
+
+Details: docs/sources.md

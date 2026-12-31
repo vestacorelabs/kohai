@@ -1,0 +1,44 @@
+# Kohai with a free public certificate from Let's Encrypt. Added next to docker-compose.yml only when it was asked for:
+#   sudo ./install.sh --cert-public      or      sudo kohai cert public
+# install.sh then writes COMPOSE_FILE=docker-compose.yml:docker-compose.acme.yml in .env, and the proxy's settings
+# in <data>/acme/Caddyfile (acme.sh). "kohai cert local" takes this file out again.
+#
+# Caddy answers on 80 and 443, fetches the certificate and renews it by itself, and passes every request to Kohai
+# over HTTPS, checked against Kohai's own local root. Kohai's own port stays as it was.
+services:
+  app:
+    networks: [default, edge]
+
+  caddy:
+    # a fixed release line, not "latest" (security fixes still arrive within 2.11)
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ${DATA_DIR:?install.sh sets DATA_DIR}/acme/Caddyfile:/etc/caddy/Caddyfile:ro
+      # the certificate, its key and the account at Let's Encrypt: kept between runs, so a restart asks for nothing
+      - ${DATA_DIR}/acme/data:/data
+      - ${DATA_DIR}/acme/config:/config
+      - ${DATA_DIR}/tls/ca.pem:/kohai-ca.pem:ro
+    networks: [edge]
+    # least privilege: only what binding ports 80 and 443 needs
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+networks:
+  # the one network Kohai takes the person's address from (KOHAI_PROXY_IPS in .env is this range)
+  edge:
+    ipam:
+      config:
+        - subnet: ${KOHAI_EDGE_NET:-10.253.77.0/29}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohai · Setup</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--primary:#0B4CB0;--on-primary:#fff;--bg:#eef5fb;--panel:#fff;--line:#cfe2f3;--ink:#0E2A47;--muted:#4a6380;--ok:#1a7f4b;--err:#c0392b;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,Heebo,Arial,sans-serif;color:var(--ink);background:
+ radial-gradient(900px 600px at 88% -5%,#cfe6ff 0,transparent 60%),
+ radial-gradient(700px 520px at 0% 110%,#dff0e6 0,transparent 55%),var(--bg);min-height:100vh;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:34px 18px 70px}
+.mark{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;text-align:center}.mark span:last-child{display:flex;flex-direction:column;align-items:center}.mark b{font-size:22px}
+#tTitle,#tSub{text-align:center}.mark .sq{width:auto!important;height:auto!important;display:block}
+.mark .sq{width:34px;height:34px;display:grid;place-items:center}
+.mark .sq svg{display:block;border-radius:9px}
+.mark b{font-size:20px}
+.mark small{color:var(--muted);font-size:12.5px;display:block;margin-top:-2px}
+h1{font-size:22px;margin:16px 0 2px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:14.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 20px;margin:0 0 16px;box-shadow:0 6px 24px rgba(20,50,110,.06)}
+.card h2{font-size:16px;margin:0 0 3px;display:flex;align-items:center;gap:8px}
+.card h2 .n{width:24px;height:24px;border-radius:50%;background:#dcebf8;color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.card .opt{color:var(--muted);font-weight:400;font-size:12.5px}
+.chint{color:var(--muted);font-size:13px;margin:0 0 12px}
+label{display:block;font-size:13.5px;font-weight:500;margin:10px 0 4px}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:inherit}
+input:focus,select:focus{outline:2px solid var(--primary);border-color:var(--primary)}
+input[dir=ltr]{direction:ltr;text-align:left}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}@media(max-width:520px){.row{flex-direction:column;gap:0}}
+.fhint{color:var(--muted);font-size:12px;margin-top:3px;display:block}
+.err{color:var(--err);font-size:12.5px;margin-top:4px;display:none}
+.err.on{display:block}
+.btn{appearance:none;border:0;border-radius:11px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--primary);color:var(--on-primary)}
+.btn.line{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+.btn:disabled{opacity:.55;cursor:default}
+.btnrow{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.note{border-radius:10px;padding:9px 12px;font-size:13px;margin-top:10px}
+.note.ok{background:#e6f5ec;color:var(--ok)}
+.note.bad{background:#fdecea;color:var(--err)}
+.note.info{background:#eaf2fd;color:var(--primary)}
+.lang{position:absolute;inset-inline-end:18px;top:18px}
+.lang button{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px}
+.hide{display:none}
+.toggle{display:flex;align-items:center;gap:8px;margin:4px 0 2px;cursor:pointer;font-size:14px}
+.toggle input{width:auto}
+#doneCard{text-align:center}
+#doneCard .big{font-size:40px}
+code{direction:ltr;unicode-bidi:isolate;background:#eef3f9;border-radius:5px;padding:1px 6px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.kind{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid #c9d8ea;border-radius:10px;cursor:pointer;font-weight:400}
+.kind input{width:auto;flex:none}.kind:has(input:checked){border-color:#0053C5;background:#eef6ff}.kind input{margin-top:4px}.kind b{display:block}.kind small{display:block;color:#5b6b7f;line-height:1.4}
+@media (max-width:560px){.kinds{grid-template-columns:1fr}}
+
+.axbtn{position:fixed;bottom:16px;inset-inline-start:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#0B4CB0;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(11,40,80,.35)}
+.axpanel{position:fixed;bottom:76px;inset-inline-start:16px;z-index:51;width:min(320px,calc(100vw - 32px));background:#fff;color:#13253a;border:1px solid #c9d8ea;border-radius:16px;padding:14px;box-shadow:0 12px 40px rgba(11,40,80,.25)}
+.axpanel b{display:block;margin:8px 0 6px}.axpanel .seg{display:flex;gap:6px;flex-wrap:wrap}.axpanel .seg button{flex:1;min-height:38px;border-radius:10px;border:1px solid #c9d8ea;background:#eef4fb;color:#13253a;font:inherit;cursor:pointer}
+.axpanel .seg button.on{background:#0053C5;color:#fff;border-color:#0053C5}
+html.a-fs-l .wrap,html.a-fs-l .lang{zoom:1.12}html.a-fs-xl .wrap,html.a-fs-xl .lang{zoom:1.25}html.a-fs-xxl .wrap,html.a-fs-xxl .lang{zoom:1.4}
+html.a-hc body{filter:contrast(1.25)}html.a-hc .wrap{border:2px solid #13253a}
+</style>
+</head>
+<body>
+<div class="lang"><button id="langBtn" type="button">English</button></div>
+<div class="wrap">
+  <div class="mark"><span class="sq"><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0B4CB0"/><path fill="#F1FAFF" d="M12 6H27V18H18V42H12A6 6 0 0 1 6 36V12A6 6 0 0 1 12 6Z"/><path fill="#A8D4F0" d="M36 42H21V30H30V6H36A6 6 0 0 1 42 12V36A6 6 0 0 1 36 42Z"/><rect fill="#A8D4F0" x="21" y="21" width="6" height="6" rx="1.6"/></svg></span><span><b>Kohai</b><small>Vesta Core Labs</small></span></div>
+  <h1 id="tTitle">הקמת המערכת</h1>
+  <p class="sub" id="tSub">מגדירים את הארגון, מנהל המערכת הראשון, ואם רוצים, גם שרת מייל ותעודה. לוקח דקה.</p>
+
+  <form id="wiz" autocomplete="off">
+    <div class="card">
+      <h2><span class="n">1</span><span id="tCode">קוד התקנה</span></h2>
+      <p class="chint" id="tCodeH">ההתקנה מדפיסה את הקוד בסוף. כדי לראות אותו שוב, מריצים בשרת: <code>sudo kohai setup-code</code></p>
+      <input id="code" dir="ltr" inputmode="latin" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+      <span class="err" id="eCode"></span>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span><span id="tOrg">הארגון והמנהל</span></h2>
+      <label id="lKind">מה מקימים</label>
+      <div class="kinds" role="radiogroup">
+        <label class="kind"><input type="radio" name="kind" value="org" checked><span><b id="kOrg">ארגון</b><small id="kOrgH">ידע פנימי, חפיפה ותרגול לעובדים. החשבונות נפתחים על ידי המנהל.</small></span></label>
+        <label class="kind"><input type="radio" name="kind" value="public"><span><b id="kPub">רשת ציבורית</b><small id="kPubH">אנשי מקצוע מארגונים שונים משתפים ידע לפי תחומים. כל אחד נרשם בעצמו עם מייל אישי.</small></span></label>
+      </div>
+      <label id="lOrg">שם הארגון</label>
+      <input id="org" maxlength="80" placeholder="">
+      <span class="err" id="eOrg"></span>
+      <div class="row">
+        <div><label id="lUser">שם משתמש למנהל</label><input id="user" dir="ltr" placeholder="admin" autocomplete="off"><span class="fhint" id="hUser">אותיות, ספרות, נקודה, מקף</span></div>
+        <div><label id="lEmail">מייל המנהל</label><input id="email" dir="ltr" type="email" placeholder="admin@example.com" autocomplete="off"></div>
+      </div>
+      <span class="err" id="eUser"></span><span class="err" id="eEmail"></span>
+      <div class="row">
+        <div><label id="lPw">סיסמה</label><input id="pw" type="password" autocomplete="new-password"><span class="fhint" id="hPw">10 תווים לפחות</span></div>
+        <div><label id="lPw2">אישור סיסמה</label><input id="pw2" type="password" autocomplete="new-password"></div>
+      </div>
+      <span class="err" id="ePw"></span>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">3</span><span id="tMail">שרת מייל יוצא</span> <span class="opt" id="tMailOpt">(לא חובה)</span></h2>
+      <p class="chint" id="tMailH">דרכו נשלחים מיילים: חשבון חדש, איפוס סיסמה, קוד כניסה והתראות. אפשר להשאיר ריק ולהגדיר אחר כך בהגדרות.</p>
+      <label class="toggle"><input type="checkbox" id="mailOn"><span id="tMailUse">אגדיר שרת מייל עכשיו</span></label>
+      <div id="mailBox" class="hide">
+        <div class="row">
+          <div style="flex:2"><label id="lMHost">כתובת השרת</label><input id="mHost" dir="ltr" placeholder="smtp.example.com"></div>
+          <div><label id="lMPort">פורט</label><input id="mPort" dir="ltr" placeholder="587" value="587"></div>
+        </div>
+        <label id="lMSec">הצפנה</label>
+        <select id="mSec"><option value="starttls">STARTTLS (587)</option><option value="tls">TLS (465)</option><option value="none" id="oNone">בלי (רק ברשת פנימית)</option></select>
+        <div class="row">
+          <div><label id="lMUser">שם משתמש</label><input id="mUser" dir="ltr" autocomplete="off"></div>
+          <div><label id="lMFrom">כתובת השולח</label><input id="mFrom" dir="ltr" placeholder="no-reply@example.com"></div>
+        </div>
+        <span class="fhint" id="hMFrom"></span>
+        <label id="lMPw">סיסמה</label><input id="mPw" type="password" autocomplete="new-password">
+        <div class="btnrow">
+          <button type="button" class="btn line" id="mTest">שליחת מייל בדיקה</button>
+          <input id="mTo" dir="ltr" type="email" placeholder="לאיזו כתובת" style="flex:1;min-width:160px">
+        </div>
+        <div id="mailNote"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">4</span><span id="tCert">תעודת הארגון</span> <span class="opt" id="tCertOpt">(לא חובה)</span></h2>
+      <p class="chint" id="tCertH">בלי תעודה, המערכת יצרה תעודה מקומית והדפדפן מזהיר פעם אחת. אם יש לכם תעודה לשם של הארגון (קבצי PEM), אפשר להעלות אותה כאן. היא תיכנס לתוקף אחרי שהשרת יופעל מחדש.</p>
+      <label class="toggle"><input type="checkbox" id="certOn"><span id="tCertUse">אעלה תעודה עכשיו</span></label>
+      <div id="certBox" class="hide">
+        <label id="lCert">קובץ תעודה (cert.pem)</label><input id="cFile" type="file" accept=".pem,.crt,.cer">
+        <label id="lKey">קובץ מפתח (key.pem)</label><input id="kFile" type="file" accept=".pem,.key">
+        <div class="btnrow"><button type="button" class="btn line" id="cUp">העלאה ובדיקה</button></div>
+        <div id="certNote"></div>
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button type="submit" class="btn" id="go">סיום והקמה</button>
+    </div>
+    <div id="mainNote"></div>
+  </form>
+
+  <div class="card hide" id="doneCard">
+    <div class="big">✓</div>
+    <h2 style="justify-content:center" id="tDone">המערכת מוכנה</h2>
+    <p id="tDoneH">אפשר להיכנס עכשיו עם שם המשתמש והסיסמה שבחרת.</p>
+    <p id="tCertRestart" class="note info hide"></p>
+    <div class="btnrow" style="justify-content:center"><a class="btn" id="goApp" href="/">כניסה</a></div>
+  </div>
+
+  <p class="foot">Kohai · <span id="tFoot">קוד פתוח ברישיון AGPL-3.0</span></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const T={he:{title:'הקמת המערכת',sub:'מגדירים את הארגון, מנהל המערכת הראשון, ואם רוצים, גם שרת מייל ותעודה. לוקח דקה.',
+ code:'קוד התקנה',codeH:'ההתקנה מדפיסה את הקוד בסוף. כדי לראות אותו שוב, מריצים בשרת: ',
+ kind:'מה מקימים',kOrg:'ארגון',kOrgH:'ידע פנימי, חפיפה ותרגול לעובדים. החשבונות נפתחים על ידי המנהל.',kPub:'רשת ציבורית',kPubH:'אנשי מקצוע מארגונים שונים משתפים ידע לפי תחומים. כל אחד נרשם בעצמו עם מייל אישי.',orgLP:'שם הרשת',eOrgP:'צריך שם לרשת.',
+ orgP:'הרשת והמנהל',optP:'(נדרש להרשמה)',mailHP:'ברשת ציבורית כל אחד נרשם בעצמו ומאשר את המייל בקוד בן 6 ספרות, ובלי שרת מייל הקוד לא מגיע. דרכו נשלחים גם איפוס סיסמה וקוד כניסה. אפשר להגדיר אותו גם אחר כך בהגדרות.',certP:'תעודה',certHP:'בלי תעודה, המערכת יצרה תעודה מקומית והדפדפן מזהיר פעם אחת. אם יש לכם תעודה לשם של הרשת (קבצי PEM), אפשר להעלות אותה כאן. היא תיכנס לתוקף אחרי שהשרת יופעל מחדש.',org:'הארגון והמנהל',lang:'שפת ברירת המחדל',orgL:'שם הארגון',user:'שם משתמש למנהל',userH:'אותיות, ספרות, נקודה, מקף',email:'מייל המנהל',pw:'סיסמה',pwH:'10 תווים לפחות',pw2:'אישור סיסמה',
+ mail:'שרת מייל יוצא',opt:'(לא חובה)',mailH:'דרכו נשלחים מיילים: חשבון חדש, איפוס סיסמה, קוד כניסה והתראות. אפשר להשאיר ריק ולהגדיר אחר כך בהגדרות.',mailUse:'אגדיר שרת מייל עכשיו',
+ mHost:'כתובת השרת',mPort:'פורט',mSec:'הצפנה',none:'בלי (רק ברשת פנימית)',mUser:'שם משתמש',mFrom:'כתובת השולח',eMFrom:'כתובת השולח צריכה להיות כתובת מייל מלאה, כמו no-reply@example.com.',mFromH:'ב-Gmail זו חייבת להיות כתובת החשבון או כתובת שאומתה בו.',mPw:'סיסמה',test:'שליחת מייל בדיקה',to:'לאיזו כתובת',
+ cert:'תעודת הארגון',certH:'בלי תעודה, המערכת יצרה תעודה מקומית והדפדפן מזהיר פעם אחת. אם יש לכם תעודה לשם של הארגון (קבצי PEM), אפשר להעלות אותה כאן. היא תיכנס לתוקף אחרי שהשרת יופעל מחדש.',certUse:'אעלה תעודה עכשיו',certF:'קובץ תעודה (cert.pem)',keyF:'קובץ מפתח (key.pem)',up:'העלאה ובדיקה',
+ go:'סיום והקמה',done:'המערכת מוכנה',doneH:'אפשר להיכנס עכשיו עם שם המשתמש והסיסמה שבחרת.',enter:'כניסה',foot:'קוד פתוח ברישיון AGPL-3.0',lng:'English',
+ eCode:'צריך קוד התקנה.',eCodeBad:'הקוד שגוי. בודקים ביומן של השרת.',eOrg:'צריך שם ארגון.',eUser:'שם משתמש: 3 עד 32 תווים, אותיות, ספרות, נקודה או מקף.',eEmail:'כתובת מייל לא תקינה.',ePw:'הסיסמה צריכה 10 תווים לפחות.',ePw2:'הסיסמאות לא זהות.',
+ testing:'שולח...',testOk:'נשלח. בדוק בתיבה.',testBad:'השליחה נכשלה: ',why:{refused:'השרת לא מקבל חיבורים בפורט הזה. בודקים את הכתובת ואת הפורט.',dns:'לא נמצא שרת בשם הזה. בודקים את כתובת השרת.',timeout:'השרת לא ענה. ייתכן שחומת אש חוסמת את הפורט.',auth:'שם המשתמש או הסיסמה של המייל לא נכונים.',tls:'ההצפנה לא הצליחה. בדרך כלל STARTTLS עובד בפורט 587 ו-TLS בפורט 465.',addr:'השרת סירב לכתובת השולח או לכתובת הנמען.',plain:'לא שולחים סיסמה בלי הצפנה. בוחרים STARTTLS או TLS.',nohost:'צריך כתובת שרת.',to:'צריך כתובת לשליחת הבדיקה.',host:'צריך כתובת שרת.',port:'הפורט צריך להיות מספר.'},upLoad:'בודק...',upOk:'התעודה והמפתח תקינים ונשמרו. ייכנסו לתוקף אחרי הפעלה מחדש של השרת.',upMatch:'המפתח לא שייך לתעודה.',upParse:'אחד הקבצים לא תקין (PEM).',upFiles:'צריך קובץ תעודה וקובץ מפתח.',
+ creating:'מקים...',restart:'העלית תעודה. כדי שהדפדפן יראה אותה, הרץ: ',failAll:'ההקמה נכשלה: '},
+ en:{title:'Set up the system',sub:'Set the organization, the first administrator, and if you want, a mail server and certificate. Takes a minute.',
+ code:'Setup code',codeH:'The install prints the code at the end. To see it again, run on the server: ',
+ kind:'What you set up',kOrg:'Organization',kOrgH:'Internal knowledge, onboarding and practice for staff. The administrator opens the accounts.',kPub:'Public network',kPubH:'Professionals from different organizations share knowledge by field. Anyone signs up with a personal email.',orgLP:'Network name',eOrgP:'A network name is needed.',
+ orgP:'Network and administrator',optP:'(needed for sign-up)',mailHP:'On a public network people sign up by themselves and confirm their email with a 6-digit code. Without a mail server the code does not arrive. Password resets and sign-in codes go through it too. You can also set it later in Settings.',certP:'Certificate',certHP:'Without one, the system made a local certificate and the browser warns once. If you have a certificate for the network name (PEM files), upload it here. It takes effect after the server restarts.',org:'Organization and administrator',lang:'Default language',orgL:'Organization name',user:'Administrator username',userH:'Letters, digits, dot, hyphen',email:'Administrator email',pw:'Password',pwH:'At least 10 characters',pw2:'Confirm password',
+ mail:'Outgoing mail server',opt:'(optional)',mailH:'The system sends email through it: new account, password reset, sign-in code and notifications. You can leave it empty and set it later in Settings.',mailUse:'Set a mail server now',
+ mHost:'Server address',mPort:'Port',mSec:'Encryption',none:'None (internal network only)',mUser:'Username',mFrom:'Sender address',eMFrom:'The sender address needs to be a full email address, like no-reply@example.com.',mFromH:'With Gmail it must be the account address or one verified in it.',mPw:'Password',test:'Send a test email',to:'To which address',
+ cert:'Organization certificate',certH:'Without one, the system made a local certificate and the browser warns once. If you have a certificate for the organization name (PEM files), upload it here. It takes effect after the server restarts.',certUse:'Upload a certificate now',certF:'Certificate file (cert.pem)',keyF:'Key file (key.pem)',up:'Upload and check',
+ go:'Finish and set up',done:'The system is ready',doneH:'You can sign in now with the username and password you chose.',enter:'Sign in',foot:'Open source under AGPL-3.0',lng:'עברית',
+ eCode:'A setup code is needed.',eCodeBad:'Wrong code. Check the server log.',eOrg:'An organization name is needed.',eUser:'Username: 3 to 32 characters, letters, digits, dot or hyphen.',eEmail:'Email address is not valid.',ePw:'The password needs at least 10 characters.',ePw2:'The passwords do not match.',
+ testing:'Sending...',testOk:'Sent. Check the inbox.',testBad:'Sending failed: ',why:{refused:'The server does not accept connections on this port. Check the address and the port.',dns:'No server was found with this name. Check the server address.',timeout:'The server did not answer. A firewall may block the port.',auth:'The mail username or password is wrong.',tls:'Encryption failed. STARTTLS usually works on port 587 and TLS on port 465.',addr:'The server refused the sender or the recipient address.',plain:'A password is not sent without encryption. Choose STARTTLS or TLS.',nohost:'A server address is needed.',to:'An address to send the test to is needed.',host:'A server address is needed.',port:'The port must be a number.'},upLoad:'Checking...',upOk:'Certificate and key are valid and saved. They take effect after the server restarts.',upMatch:'The key does not belong to the certificate.',upParse:'One of the files is not valid PEM.',upFiles:'A certificate file and a key file are needed.',
+ creating:'Setting up...',restart:'You uploaded a certificate. For the browser to see it, run: ',failAll:'Setup failed: '}};
+let L='en', certDone=false;  // English first, Hebrew when chosen
+function apply(){const d=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';
+ $('tTitle').textContent=d.title;$('tSub').textContent=d.sub;$('tCode').textContent=d.code;
+ $('tCodeH').innerHTML=d.codeH+'<code>sudo kohai setup-code</code>';
+ const P=kind()==='public';$('tOrg').textContent=P?d.orgP:d.org;$('lOrg').textContent=kind()==='public'?d.orgLP:d.orgL;$('lKind').textContent=d.kind;$('kOrg').textContent=d.kOrg;$('kOrgH').textContent=d.kOrgH;$('kPub').textContent=d.kPub;$('kPubH').textContent=d.kPubH;$('lUser').textContent=d.user;$('hUser').textContent=d.userH;$('lEmail').textContent=d.email;$('lPw').textContent=d.pw;$('hPw').textContent=d.pwH;$('lPw2').textContent=d.pw2;
+ $('tMail').textContent=d.mail;$('tMailOpt').textContent=P?d.optP:d.opt;$('tMailH').textContent=P?d.mailHP:d.mailH;$('tMailUse').textContent=d.mailUse;
+ $('lMHost').textContent=d.mHost;$('lMPort').textContent=d.mPort;$('lMSec').textContent=d.mSec;$('oNone').textContent=d.none;$('lMUser').textContent=d.mUser;$('lMFrom').textContent=d.mFrom;$('hMFrom').textContent=d.mFromH;$('lMPw').textContent=d.mPw;$('mTest').textContent=d.test;$('mTo').placeholder=d.to;
+ $('tCert').textContent=P?d.certP:d.cert;$('tCertOpt').textContent=d.opt;$('tCertH').textContent=P?d.certHP:d.certH;$('tCertUse').textContent=d.certUse;$('lCert').textContent=d.certF;$('lKey').textContent=d.keyF;$('cUp').textContent=d.up;
+ $('go').textContent=d.go;$('tDone').textContent=d.done;$('tDoneH').textContent=d.doneH;$('goApp').textContent=d.enter;$('tFoot').textContent=d.foot;$('langBtn').textContent=d.lng;
+ }
+function kind(){const r=document.querySelector('input[name=kind]:checked');return r?r.value:'org'}
+document.querySelectorAll('input[name=kind]').forEach(r=>r.onchange=apply);
+$('langBtn').onclick=()=>{L=L==='he'?'en':'he';apply()};
+$('mailOn').onchange=e=>$('mailBox').classList.toggle('hide',!e.target.checked);
+$('certOn').onchange=e=>$('certBox').classList.toggle('hide',!e.target.checked);
+function showErr(id,on){const e=$(id);e.classList.toggle('on',!!on)}
+function note(id,kind,txt){$(id).innerHTML=txt?`<div class="note ${kind}">${txt}</div>`:''}
+function mailObj(){return {host:$('mHost').value.trim(),port:$('mPort').value.trim(),sec:$('mSec').value,user:$('mUser').value.trim(),from:$('mFrom').value.trim(),password:$('mPw').value}}
+$('mTest').onclick=async()=>{const d=T[L];note('mailNote','info',d.testing);
+ const r=await fetch('/api/setup/mail-test',{method:'POST',headers:{'Content-Type':'application/json','X-Kohai':'1'},body:JSON.stringify({code:$('code').value,mail:mailObj(),to:$('mTo').value.trim()})});
+ const j=await r.json().catch(()=>({}));if(r.status===403){note('mailNote','bad',d.eCodeBad);return}
+ j.ok?note('mailNote','ok',d.testOk):note('mailNote','bad',j.error==='mailFrom'?d.eMFrom:d.testBad+(d.why[j.why]||d.why[j.error]||String(j.error||r.status).slice(0,120)))};
+/* an error under a field goes away as soon as the field is typed in again */
+['code','org','user','email','pw','pw2'].forEach(id=>$(id).addEventListener('input',()=>{const m={code:'eCode',org:'eOrg',user:'eUser',email:'eEmail',pw:'ePw',pw2:'ePw'}[id];showErr(m,false);if(id==='code')note('mainNote','','')}));
+$('cUp').onclick=async()=>{const d=T[L];if(!$('cFile').files[0]||!$('kFile').files[0]){note('certNote','bad',d.upFiles);return}
+ note('certNote','info',d.upLoad);const fd=new FormData();fd.append('code',$('code').value);fd.append('cert',$('cFile').files[0]);fd.append('key',$('kFile').files[0]);
+ const r=await fetch('/api/setup/cert',{method:'POST',headers:{'X-Kohai':'1'},body:fd});const j=await r.json().catch(()=>({}));
+ if(r.status===403){note('certNote','bad',d.eCodeBad);return}
+ if(j.ok){certDone=true;note('certNote','ok',d.upOk)}else{note('certNote','bad',j.error==='match'?d.upMatch:j.error==='files'?d.upFiles:d.upParse)}};
+$('wiz').onsubmit=async e=>{e.preventDefault();const d=T[L];let bad=false;
+ ['eCode','eOrg','eUser','eEmail','ePw'].forEach(i=>showErr(i,false));
+ if(!$('code').value.trim()){$('eCode').textContent=d.eCode;showErr('eCode',true);bad=true}
+ if(!$('org').value.trim()){$('eOrg').textContent=kind()==='public'?d.eOrgP:d.eOrg;showErr('eOrg',true);bad=true}
+ const u=$('user').value.trim();if(u.length<3||u.length>32||!/^[a-z0-9._-]+$/i.test(u)){$('eUser').textContent=d.eUser;showErr('eUser',true);bad=true}
+ const em=$('email').value.trim();if(em.length<4||em.indexOf('@')<1||em.lastIndexOf('.')<em.indexOf('@')){$('eEmail').textContent=d.eEmail;showErr('eEmail',true);bad=true}
+ if($('pw').value.length<10){$('ePw').textContent=d.ePw;showErr('ePw',true);bad=true}
+ else if($('pw').value!==$('pw2').value){$('ePw').textContent=d.ePw2;showErr('ePw',true);bad=true}
+ if(bad)return;$('go').disabled=true;note('mainNote','info',d.creating);
+ const body={code:$('code').value,kind:kind(),lang:'en',org:$('org').value.trim(),username:u.toLowerCase(),email:em,password:$('pw').value};
+ if($('mailOn').checked)body.mail=mailObj();
+ const r=await fetch('/api/setup',{method:'POST',headers:{'Content-Type':'application/json','X-Kohai':'1'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===403){$('go').disabled=false;note('mainNote','bad',d.eCodeBad);$('eCode').textContent=d.eCodeBad;showErr('eCode',true);$('code').focus();return}
+ if(!j.ok){$('go').disabled=false;const map={org:d.eOrg,user:d.eUser,email:d.eEmail,pw:d.ePw,mail:d.testBad,mailPort:d.testBad,mailFrom:d.eMFrom};note('mainNote','bad',map[j.error]||d.failAll+(j.error||r.status));return}
+ note('mainNote','',' ');$('wiz').classList.add('hide');$('doneCard').classList.remove('hide');
+ if(certDone){$('tCertRestart').classList.remove('hide');$('tCertRestart').innerHTML=d.restart+'<code>sudo docker compose restart app</code>'}
+ window.scrollTo(0,0)};
+apply();
+/* installed with --public: the wizard starts on "public network" */
+fetch('/api/setup/state').then(r=>r.json()).then(j=>{if(j.kind){const r=document.querySelector('input[name=kind][value='+(j.kind==='public'?'public':'org')+']');if(r){r.checked=true;apply()}const g=document.querySelector('.kinds');if(g)g.style.display='none';$('lKind').style.display='none'}}).catch(()=>{});
+</script>
+
+<button class="axbtn" id="axB" type="button" aria-expanded="false" aria-controls="axP" aria-label="נגישות / Accessibility">&#9855;</button>
+<div class="axpanel" id="axP" role="dialog" aria-label="נגישות / Accessibility" hidden></div>
+<script>
+(function(){const K='kohai-a11y';let g={};try{g=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ const he=()=>document.documentElement.lang!=='en';
+ const apply=()=>{const h=document.documentElement;['l','xl','xxl'].forEach(v=>h.classList.remove('a-fs-'+v));h.classList.remove('a-hc');
+  if(g.a_fs&&g.a_fs!=='m')h.classList.add('a-fs-'+g.a_fs);if(g.a_hc==='on')h.classList.add('a-hc')};
+ const opt=(k,vals,names)=>`<b>${names[0]}</b><div class="seg">${vals.map((v,i)=>`<button type="button" class="${(g['a_'+k]||vals[0])===v?'on':''}" aria-pressed="${(g['a_'+k]||vals[0])===v}" data-k="${k}" data-v="${v}">${names[i+1]}</button>`).join('')}</div>`;
+ const draw=()=>{const p=document.getElementById('axP');p.innerHTML=he()?opt('fs',['m','l','xl','xxl'],['גודל טקסט','רגיל','גדול','גדול מאוד','ענק'])+opt('hc',['n','on'],['ניגודיות','רגילה','גבוהה'])
+   :opt('fs',['m','l','xl','xxl'],['Text size','Normal','Large','Larger','Largest'])+opt('hc',['n','on'],['Contrast','Normal','High']);
+  p.querySelectorAll('button').forEach(b=>b.onclick=()=>{g['a_'+b.dataset.k]=b.dataset.v;try{localStorage.setItem(K,JSON.stringify(g))}catch(e){}apply();draw();p.querySelector('[data-k="'+b.dataset.k+'"][data-v="'+b.dataset.v+'"]').focus()})};
+ const b=document.getElementById('axB'),p=document.getElementById('axP');
+ b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);if(!p.hidden){draw();p.querySelector('button').focus()}};
+ p.addEventListener('keydown',e=>{if(e.key==='Escape'){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+ apply()})();
+</script>
+<script>
+/* the mail encryption choice as buttons, like the rest of the site, instead of the system's drop-down list.
+   The select stays hidden with its value, so mailObj() reads it as before. */
+(function(){const sel=document.getElementById('mSec');if(!sel)return;sel.style.display='none';
+ const g=document.createElement('div');g.className='msecseg';g.setAttribute('role','radiogroup');g.setAttribute('aria-labelledby','lMSec');sel.after(g);
+ const draw=()=>{g.innerHTML='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.setAttribute('role','radio');
+  const on=o.value===sel.value;b.className=on?'on':'';b.setAttribute('aria-checked',on);b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));draw()};g.appendChild(b)})};
+ draw();new MutationObserver(draw).observe(sel,{subtree:true,childList:true,characterData:true});
+ const st=document.createElement('style');st.textContent='.msecseg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.msecseg button{flex:1 1 auto;padding:9px 12px;border-radius:10px;border:1px solid #c9d8ea;background:#fff;color:#0E2A47;font:inherit;font-size:14px;cursor:pointer}.msecseg button.on{background:#0053C5;border-color:#0053C5;color:#fff;font-weight:600}.msecseg button:focus-visible{outline:2px solid #0053C5;outline-offset:2px}';document.head.appendChild(st)})();
+</script>
+</body>
+</html>
